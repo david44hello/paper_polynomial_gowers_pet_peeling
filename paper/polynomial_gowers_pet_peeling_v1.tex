@@ -1,0 +1,821 @@
+\documentclass[11pt,reqno]{amsart}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,mathtools,microtype,booktabs,enumitem}
+\usepackage[letterpaper,margin=1in]{geometry}
+\usepackage{xcolor,eso-pic}
+\definecolor{slatenavy}{HTML}{4A607A}
+\AddToShipoutPictureBG{\AtPageLowerLeft{\put(\LenToUnit{\dimexpr\paperwidth-13.3mm\relax},\LenToUnit{11mm}){\color{slatenavy}\rule{1.3mm}{1.3mm}}\put(\LenToUnit{\dimexpr\paperwidth-13.3mm\relax},\LenToUnit{\dimexpr\paperheight-12.3mm\relax}){\color{slatenavy}\rule{1.3mm}{1.3mm}}}}
+\usepackage[colorlinks=true,urlcolor=blue,linkcolor=black,citecolor=black,hypertexnames=false]{hyperref}
+\emergencystretch=1.5em
+\raggedbottom
+\hypersetup{
+  pdftitle={Polynomial Ergodic Averages of Commuting Maps Reduce Pointwise to the Pinsker Factor},
+  pdfauthor={Dave Goel}
+}
+
+\newtheorem{theorem}{Theorem}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{conjecture}[theorem]{Conjecture}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+\numberwithin{equation}{section}
+\makeatletter\renewcommand{\paragraph}{\@startsection{paragraph}{4}{0pt}{0.6\baselineskip}{-0.6em}{\normalfont\itshape}}\makeatother
+
+\newcommand{\N}{\mathbb{N}}
+\newcommand{\Z}{\mathbb{Z}}
+\newcommand{\Q}{\mathbb{Q}}
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\C}{\mathbb{C}}
+\newcommand{\T}{\mathbb{T}}
+\newcommand{\F}{\mathcal{F}}
+\newcommand{\B}{\mathcal{B}}
+\newcommand{\I}{\mathcal{I}}
+\newcommand{\PP}{\mathcal{P}}
+\newcommand{\QQ}{\mathcal{Q}}
+\newcommand{\TT}{\mathcal{T}}
+\newcommand{\E}{\mathbb{E}}
+\newcommand{\ind}{\mathbf{1}}
+\newcommand{\conj}{\mathcal{C}}
+\newcommand{\supp}{\operatorname{supp}}
+\newcommand{\Span}{\operatorname{span}}
+\newcommand{\Cov}{\operatorname{Cov}}
+\newcommand{\Var}{\operatorname{Var}}
+\newcommand{\lead}{\operatorname{lead}}
+\newcommand{\Prob}{\mathbb{P}}
+
+\title[Polynomial Ergodic Averages and the Pinsker Factor]{Polynomial Ergodic Averages of Commuting Maps Reduce Pointwise to the Pinsker Factor}
+\author{Dave Goel}
+\subjclass[2020]{Primary 37A30; Secondary 37A05, 37A15, 37A35}
+\keywords{polynomial multiple ergodic averages, commuting transformations, Gowers uniformity norms, degree-preserving PET peeling, half-space filtrations, Pinsker factor, Ledrappier system, Gaussian actions, Salem--Cantor measures}
+
+\begin{document}
+
+\maketitle
+
+\begin{center}
+\vspace{-1.2\baselineskip}
+\footnotesize $\vphantom{1}$\href{https://doi.org/10.5281/zenodo.25852630}{December 31, 2026, 23:35 UTC}\footnotemark[1] \textperiodcentered{} \href{https://mathpreprints.org/WZQGH.RRLLH}{mathpreprints.org/WZQGH.RRLLH}
+\end{center}
+\vspace{0.5\baselineskip}
+
+\begin{abstract}
+We prove pointwise almost everywhere reduction to the full-group Pinsker factor $\Pi_G(X)$---together with finite-interval Gowers uniformity and simultaneous convergence for all finite-step nilsequences---for polynomial multiple ergodic averages $\frac{1}{N}\sum_{n=1}^{N} w_n \prod_{m=1}^{k} f_m(T^{P_m(n)}x)$ of commuting invertible probability-preserving transformations $T_1,\dots,T_r$ in a finitely generated abelian group $G$ along integer-coefficient polynomials $P_1,\dots,P_k\in\mathbb{Z}^r[n]$ whose nonconstant leading shifts $T^{\mathrm{lead}(P_l)}$ and $T^{\mathrm{lead}(P_l-P_m)}$ ($m\ne l$) have infinite order in $G$, without assuming distinct polynomial degrees, ergodicity, base convergence, or positive entropy (settling arbitrary equal-degree progressions $T^{a_1 p(n)},\dots,T^{a_k p(n)}$ with pairwise distinct $a_m\in\mathbb{Z}\setminus\{0\}$ and nonconstant $p\in\mathbb{Z}[n]$ on every $K$-system). The core engine is \emph{degree-preserving PET peeling}, a symbolic finite-scale quantitative PET-induction inequality bounding both $L^2$-norms of interval averages and the $2^{s+1}$-th moments of the truncated Gowers norms $\|\tilde g_x\|_{U^{s+1}([1,N])}$ by polynomial-shift box integrals of a single slot $f_l$ while preserving all target degrees under any polynomially $l$-transverse homomorphism $\phi:\mathbb{Z}^r\to\mathbb{Z}$, extending via a free Haar lift to admissible unitary cocycle twists ($k\ge 3$, $i,j\ne l$, $\deg(P_l-P_i)\ge\deg(q)$). For any covariant $\phi$-filtration $(\mathcal{F}_m)$, bounded $\phi$-martingale differences decay as $O(N^{-\gamma})$ in $L^2$ and $O(N^{-\gamma_s})$ in $U^{s+1}$-moments; transferring via the Mirek--Stein--Trojan $\ell^2(\mathbb{Z}^r)$ polynomial maximal inequality and asymmetric Gowers stability reduces $f_l\in L^\infty(\mathcal{F}_\infty)$ to $\mathbb{E}[f_l\mid\mathcal{F}_{-\infty}]$ simultaneously for all nilsequences. Inside zero $G$-entropy, this yields simultaneous-nilsequence convergence for degree-dominant polynomial averages on natural extensions of exact endomorphisms (illustrated by a zero-$\mathbb{Z}^2$-entropy order-$5$ non-associative loop cellular automaton) and single-slot reduction on irreducible principal algebraic $\mathbb{Z}^d$-actions with an exposed unit vertex and nonzero non-unit opposite face, settling polynomial squares $(T_1^{p(n)},T_2^{p(n)},(T_1T_2)^{p(n)})$ on Ledrappier's three-dot system. Finally, combining quantitative PET with an exact Gaussian edge-cover identity gives simultaneous-nilsequence reduction to the atomic factor $X_{\sigma_{\mathrm{at}}}$ for stationary real Gaussian $\mathbb{Z}^r$-actions with polynomial spectral decay $|\widehat{\sigma_{\mathrm{dec}}}(w)|=O((1+\|w\|_\infty)^{-\delta})$ ($\delta>0$) whenever $P_m$ and $P_m-P_{m'}$ are nonconstant, including a self-contained zero-$\mathbb{Z}^r$-entropy purely singular Salem--Cantor Gaussian action with spectral measure $\nu^{\otimes r}\perp m_{\mathbb{T}^r}$ and $|\hat\nu(n)|=O((1+|n|)^{-1/9})$ whose $r=1$ half-space tails are full, and we prove sharpness of both polynomial $l$-transversality and degree-preservation. The general unrestricted pointwise convergence problem for commuting or equal-degree polynomial multiple ergodic averages remains open.\footnotemark[2]
+\end{abstract}
+\footnotetext[1]{\raggedright Public chronology (UTC; \href{https://mathpreprints.org/WZQGH.RRLLH}{mathpreprints.org/WZQGH.RRLLH} and \href{https://github.com/david44hello/paper_polynomial_gowers_pet_peeling/tree/main/timestamps}{timestamp proofs}):
+\begin{itemize}[leftmargin=1.05em,topsep=0.5pt,itemsep=0.2pt,parsep=0pt]\raggedright
+\item \textbf{2026-12-31, 23:35 UTC} --- v1: \href{https://doi.org/10.5281/zenodo.25852630}{doi:10.5281/zenodo.25852630} (latest \href{https://doi.org/10.5281/zenodo.25852629}{25852629}) \textperiodcentered{} \href{https://github.com/david44hello/paper_polynomial_gowers_pet_peeling/tree/v1}{GitHub v1}
+\end{itemize}}
+\footnotetext[2]{\raggedright \mathchardef\UrlBigBreakPenalty=10000 \renewcommand{\UrlFont}{\ttfamily\scriptsize}Lean source link (when available): \url{https://github.com/david44hello/paper_polynomial_gowers_pet_peeling/tree/main/lean}}
+\setcounter{footnote}{2}
+
+\section{Introduction and main results}\label{sec:intro}
+
+Let $(X,\B,\mu)$ be a probability space equipped with a measure-preserving action $v\mapsto T^v$ of $\Z^r$ ($r\ge 1$), i.e., $r$ commuting invertible measure-preserving transformations $T_1,\dots,T_r$ with $T^{(v_1,\dots,v_r)} := T_1^{v_1}\cdots T_r^{v_r}$. Given integer-coefficient polynomial mappings $P_1,\dots,P_k \in \Z^r[n]$, bounded measurable observables $f_1,\dots,f_k \in L^\infty(X,\mu)$, and a bounded complex weight sequence $w=(w_n)_{n\ge 1}$, consider the polynomial multiple ergodic averages
+\begin{equation}\label{eq:avg}
+  A_N(x;w) := \frac{1}{N}\sum_{n=1}^{N} w_n \, g_x(n), \qquad
+  g_x(n) := \prod_{m=1}^{k} f_m\bigl(T^{P_m(n)}x\bigr).
+\end{equation}
+For single polynomial averages ($k=1$), Bourgain~\cite{Bourgain} established pointwise almost everywhere convergence in $L^2$ for a single transformation, extended to multidimensional polynomial Radon averages on $\Z^r$-actions via the $\ell^p(\Z^r)$ maximal theory of Mirek, Stein, and Trojan~\cite{MST}. For linear commuting averages ($P_m(n)=n v_m$), $L^2$-norm convergence was proved by Tao~\cite{Tao} with ergodic-theoretic proofs by Host~\cite{Host} and Austin~\cite{Austin}, while pointwise convergence for $k\ge 3$ commuting transformations remains open in general (settled for ergodic distal actions by Donoso and Sun~\cite{DS}). For polynomial multiple ergodic averages of a single transformation with \emph{distinct} degrees, pointwise convergence has been attacked via the multilinear circle method, whereas \emph{equal-degree} polynomial averages such as $\frac{1}{N}\sum_{n=1}^N w_n f_1(T^{n^2}x)f_2(T^{2n^2}x)$ and \emph{commuting multidimensional polynomial configurations} such as $(T_1^{p(n)},T_2^{p(n)},(T_1T_2)^{p(n)})$ remain completely open in general, particularly under simultaneous nilsequence weights $w_n$.
+
+In a separate companion paper (\href{https://doi.org/10.5281/zenodo.25839070}{doi:10.5281/zenodo.25839070}), we developed a finite-scale box-seminorm framework for \emph{linear} commuting averages $\frac{1}{N}\sum_{n=1}^{N} w_n \prod_{m=1}^{k} f_m(T_m^n x)$, controlling arbitrary bounded weights $w\in\ell^\infty(\N)$ and Gaussian $\Z^r$-actions with arbitrary logarithmic spectral decay $\alpha>0$ via edge-cover Gowers boosting and singular Riesz products. The present paper is completely independent and self-contained (relying only on the published results~\cite{HK,Leibman,MST}). While we retain in self-contained form the same modular architecture---finite-interval Gowers stability and the Host--Kra criterion, a free Haar unitary cocycle lift, a non-ergodic half-space entropy lemma, the exact-endomorphism/order-$5$ loop cellular automaton and Krull-intersection/Ledrappier algebraic settings, and the exact Gaussian edge-cover identity---the nonlinear polynomial setting requires new machinery: symbolic finite-scale \emph{degree-preserving PET peeling} in $\Z^r[n,y,h]$ with a degree-preservation invariant, a polynomial small-value count, Calder\'on transference of the Mirek--Stein--Trojan $\ell^2(\Z^r)$ polynomial maximal inequality, polynomial Ledrappier squares and mixed-polynomial triples, polynomial-decay Gaussian $\Z^r$-actions illustrated by a self-contained randomized Salem--Cantor tree measure with $|\hat\nu(n)|=O((1+|n|)^{-1/9})$, and sharpness of PET degree-preservation.
+
+The purpose of this paper is to establish a self-contained, quantitative finite-scale framework for pointwise Gowers uniformity and simultaneous-nilsequence convergence of \eqref{eq:avg} across general (including equal-degree and commuting) polynomial tuples $P_1,\dots,P_k\in\Z^r[n]$, without assuming ergodicity, distinct degrees, base convergence, or positive group entropy. Every proof is self-contained modulo three published results: the Host--Kra nilsequence uniformity criterion~\cite{HK}, Leibman's polynomial nilmanifold equidistribution theorem~\cite{Leibman}, and the Mirek--Stein--Trojan $\ell^2(\Z^r)$ polynomial maximal inequality~\cite{MST}. Our main contributions are:
+\begin{itemize}[leftmargin=2em]
+  \item \textbf{Finite-scale quantitative PET-box inequalities and degree-preserving PET invariance (Theorem~\ref{thm:pet}).} We perform polynomial exhaustion (PET) symbolically in the polynomial ring $\Z^r[n,y,h]$ at finite scale $N$ (with zero auxiliary scale parameter by choosing $H=N$ in finite-scale van der Corput), bounding both $\|A_N(\cdot;1)\|_{L^2}$ on any subinterval $I\subseteq[1,N]$ and every Gowers moment $\E_X[\|\tilde g_x\|_{U^{s+1}([1,N])}^{2^{s+1}}]$ by explicit finite-scale polynomial-shift box integrals of a single slot $f_l$ (and extending unconditionally, without infinite-order hypotheses, to admissible unitary cocycle twists along polynomial ratios $P_i-P_j=q(n)v$ with $i,j\ne l$ and $\deg(P_l-P_i)\ge\deg(q)$ via a free $\Z^r$-Haar lift). We introduce \emph{degree-preserving PET peeling}: whenever $\phi:\Z^r\to\Z$ satisfies $\deg(\phi\circ P_l)=\deg(P_l)$ and $\deg(\phi\circ(P_l-P_m))=\deg(P_l-P_m)$ for all $m\ne l$, every final linear box direction $R_a(y,h)$ and every target phase offset $c_\eta(y,h)-c_{\eta'}(y,h)$ stays nonzero under $\phi$.
+  \item \textbf{Quantitative polynomial half-space peeling and full $\Z^r$-Pinsker reduction (Theorem~\ref{thm:halfspace} and Corollary~\ref{cor:pinsker}).} For any polynomially $l$-transverse $\phi$ and covariant $\phi$-filtration $(\F_m)$, bounded $\phi$-martingale differences achieve quantitative polynomial decay $O(N^{-\gamma})$ in $L^2$-norm and $O(N^{-\gamma_s})$ in every $2^{s+1}$-th Gowers moment via separable unique-peak cube elimination and a short self-contained polynomial small-value count (Lemma~\ref{lem:polycount}). Transferring via Calder\'on transference of~\cite{MST} and asymmetric single-slot Gowers stability reduces every $f_l\in L^\infty(\F_\infty)$ to $\E[f_l\mid\F_{-\infty}]$ with vanishing of all $U^q([1,N])$ norms and simultaneous vanishing for all nilsequences of every finite step. Together with a short self-contained non-ergodic entropy lemma (Lemma~\ref{lem:crs}), this proves unconditionally that the full-group Pinsker factor $\Pi_G(X)$ is pointwise characteristic (simultaneously for all nilsequences) whenever the leading shifts $T^{\lead(P_l)}$ and $T^{\lead(P_l-P_m)}$ ($m\ne l$) have infinite order in $G$, settling all $K$-systems even for equal-degree polynomial progressions $T^{a_1 p(n)},\dots,T^{a_k p(n)}$ with pairwise distinct $a_m\in\Z\setminus\{0\}$ and nonconstant $p\in\Z[n]$.
+  \item \textbf{Zero-$G$-entropy polynomial convergence: exact extensions, nonlinear quasigroup CAs, and polynomial Ledrappier squares (Theorem~\ref{thm:zeroent}).} Inside zero group entropy ($\Pi_G(X)=\B$), degree-preserving PET peeling gives unconditional simultaneous-nilsequence convergence for degree-dominant polynomial averages on natural extensions of exact endomorphisms commuting with finitely generated abelian automorphism groups (exhibited by an explicit zero-$\Z^2$-entropy nonlinear non-associative order-$5$ loop bipermutive cellular automaton) and single-slot simultaneous-nilsequence reduction on irreducible principal algebraic $\Z^d$-actions with an exposed unit-coefficient vertex and nonzero non-unit opposite face (proved via self-contained Krull intersection and Pontryagin duality), settling full convergence of all polynomial 2D squares $(T_1^{p(n)},T_2^{p(n)},(T_1T_2)^{p(n)})$ and broad mixed-polynomial triples on Ledrappier's three-dot system, plus unconditional $(T_1T_2)^{p(n)}$-slot reduction on arbitrary commuting extensions.
+  \item \textbf{Quantitative polynomial multiple mixing, Gaussian $\Z^r$-actions, and zero-entropy singular Salem--Cantor measures (Theorem~\ref{thm:gauss}).} Combining quantitative PET with an exact graph edge-cover identity for centered Gaussian exponentials (Lemma~\ref{lem:edgecover}), we prove quantitative multiple-mixing criteria and unconditional simultaneous-nilsequence reduction (for nonconstant $P_m$ and $P_m-P_{m'}$, $m\ne m'$) to the pure-point-spectrum atomic Gaussian factor $X_{\sigma_{\mathrm{at}}}$ for every stationary real Gaussian $\Z^r$-action with $\sigma=\sigma_{\mathrm{at}}+\sigma_{\mathrm{dec}}$ and polynomial spectral decay $|\widehat{\sigma_{\mathrm{dec}}}(w)|=O((1+\|w\|_\infty)^{-\delta})$ for any $\delta>0$ (Theorem~\ref{thm:gauss}\textup{(b)(ii)} and~\textup{(c)}), together with unweighted almost everywhere single-slot vanishing under logarithmic spectral decay above the explicit PET threshold $\alpha>2^M/|S^*|$ (Theorem~\ref{thm:gauss}\textup{(b)(i)}). A self-contained probabilistic Salem--Cantor construction yields a symmetric purely singular measure $\nu\perp m_{\T}$ with $|\hat\nu(n)|=O((1+|n|)^{-1/9})$ whose Gaussian $\Z^r$-action $X_{\nu^{\otimes r}}$ has zero $\Z^r$-entropy (and full half-space tails for $r=1$), strictly separating Theorem~\ref{thm:gauss} from Theorem~\ref{thm:halfspace}.
+  \item \textbf{Sharpness (Theorem~\ref{thm:sharp}).} Explicit Bernoulli examples demonstrate sharpness of both polynomial $l$-transversality and degree-preservation.
+\end{itemize}
+
+\subsection{Standing conventions and notation}
+
+Throughout, $\N=\{1,2,\dots\}$, $e(t):=e^{2\pi\mathrm{i}t}$, and $\conj z:=\overline{z}$, so $\conj^m z=z$ for $m$ even and $\conj^m z=\overline{z}$ for $m$ odd. For a vector $h=(h_1,\dots,h_q)\in\Z^q$ and $\epsilon=(\epsilon_1,\dots,\epsilon_q)\in\{0,1\}^q$, we write $|\epsilon|:=\sum_{j=1}^q \epsilon_j$ and $\epsilon\cdot h:=\sum_{j=1}^q \epsilon_j h_j$. The multiplicative difference operators are $(\Delta_h a)(n):=a(n)\overline{a(n+h)}$ on sequences $a:\Z\to\C$, and $(\Delta_S^h f)(x):=f(x)\overline{f(S^h x)}$ for a measure-preserving transformation $S$ on $(X,\B,\mu)$. For commuting $S_1,\dots,S_q$ and $h_1,\dots,h_q\in\Z$,
+\[
+  \bigl(\Delta_{S_1}^{h_1}\cdots\Delta_{S_q}^{h_q} f\bigr)(x)
+  = \prod_{\epsilon\in\{0,1\}^q} \conj^{|\epsilon|} f\Bigl(\prod_{j=1}^q S_j^{\epsilon_j h_j} x\Bigr).
+\]
+For $a:\N\to\C$ and $N\ge 1$, write $\tilde a(n):=a(n)\ind_{[1,N]}(n)$ for $n\in\Z$. The normalized finite-interval Gowers uniformity norms on $[1,N]$ are
+\begin{equation}\label{eq:gowersdef}
+  \|\tilde a\|_{U^1([1,N])} := \left|\frac{1}{N}\sum_{n=1}^{N} a(n)\right|, \qquad
+  \|\tilde a\|_{U^q([1,N])}^{2^q}
+  := \frac{1}{N^{q+1}}\sum_{n\in\Z}\sum_{h\in\Z^q}
+     \prod_{\epsilon\in\{0,1\}^q} \conj^{|\epsilon|}\tilde a(n+\epsilon\cdot h) \quad (q\ge 2).
+\end{equation}
+Following Host and Kra~\cite[Definitions~1.1--1.2]{HK}, for $s\ge 1$ a \emph{basic $s$-step nilsequence} is a sequence $w_n=F(\tau^n x_0)$ where $N/\Gamma$ is a compact $s$-step nilmanifold, $\tau\in N$, $x_0\in N/\Gamma$, and $F\in C(N/\Gamma)$; an \emph{$s$-step nilsequence} is a uniform limit in $\ell^\infty(\Z)$ of basic $s$-step nilsequences; and a \emph{nilsequence} is an $s$-step nilsequence for some $s\ge 1$. All sub-$\sigma$-algebras of $\B$ are understood modulo $\mu$-null sets. We write $\E_X[\cdot]$ for expectation over $(X,\mu)$, $\|w\|_\infty:=\max_{1\le c\le r}|w_c|$ for $w\in\Z^r$, $\T:=\R/\Z$ with normalized Haar probability measure $m_{\T}$ (and $m_{\T^r}$ on $\T^r$), and $U(d_0)$ for the group of $d_0\times d_0$ unitary matrices. All Shannon entropies $H(\cdot)$ and dynamical entropies $h_G(\cdot)$ use the natural logarithm; for an infinite finitely generated abelian group $G$ acting on $(X,\B,\mu)$ and a finite measurable partition $\QQ$, $h_G(\QQ):=\lim_{N\to\infty}|F_N|^{-1}H(\bigvee_{g\in F_N}g^{-1}\QQ)$ along a F\o lner sequence $(F_N)$ in $G$, and $h_G(X):=\sup_{\QQ}h_G(\QQ)$.
+
+For a polynomial $P(n)=\sum_{j=0}^{D} c_j n^j \in \Z^r[n]$ (or more generally $P(n;y)=\sum_{j=0}^D c_j(y) n^j \in \Z^r[n,y_1,\dots,y_p]$), we write $\deg_n(P)$ for the largest $j\ge 0$ with $c_j\not\equiv 0$ (setting $\deg_n(0):=0$), and when $\deg_n(P)=d\ge 1$ we denote its leading vector by $\lead_n(P):=c_d\in\Z^r[y]\setminus\{0\}$. For $P\in\Z^r[n]$ we simply write $\deg(P)$ and $\lead(P)\in\Z^r\setminus\{0\}$ (when $\deg(P)\ge 1$). More generally, for a polynomial vector $P$ in several indeterminates and any subtuple $z$ of variables, $\deg_z(P)$ denotes its total degree in $z$ (the maximum total degree in $z$ among its nonzero coordinate polynomials, with $\deg_z(0):=0$). Integer box ranges such as $(-N,N)^L$ in summations are always understood as $(-N,N)^L\cap\Z^L$.
+
+When a measurable map $A:X\to U(d_0)$ ($d_0\ge 1$) and an invertible measure-preserving transformation $R:X\to X$ are given, the associated unitary $\Z$-cocycle $A_m:X\to U(d_0)$ ($m\in\Z$) is defined by $A_0(x):=I_{d_0}$,
+\begin{equation}\label{eq:cocycle}
+  A_{m+1}(x) := A(R^m x)A_m(x) \quad (m\ge 0), \qquad
+  A_{-m}(x) := A_m(R^{-m}x)^{-1} \quad (m\ge 1),
+\end{equation}
+satisfying $A_{m_1+m_2}(x)=A_{m_1}(R^{m_2}x)A_{m_2}(x)$ for all $m_1,m_2\in\Z$. For $k\ge 3$, $l\in\{1,\dots,k\}$, distinct $i,j\in\{1,\dots,k\}\setminus\{l\}$, $v\in\Z^r$ with $R=T^v$, $q\in\Z[n]$ such that $P_i(n)-P_j(n)=q(n)v$ and $\deg(P_l-P_i)\ge\deg(q)$, and $a,b\in\{1,\dots,d_0\}$, we write
+\[
+  g_x^{(A)}(n) := \bigl[A_{q(n)}(T^{P_j(n)}x)\bigr]_{ab}\prod_{m=1}^{k} f_m\bigl(T^{P_m(n)}x\bigr)
+\]
+(an \emph{admissible unitary $\Z$-cocycle twist relative to slot $l$}), with the convention $g_x^{(A)}:=g_x$ when no cocycle is present (including $k\in\{1,2\}$). Exceptional null sets in pointwise statements may depend on $f_1,\dots,f_k$ (and $A$), while \emph{simultaneous} nilsequence conclusions hold on a single conull set independent of the nilsequence $w$.
+
+\subsection{Statements of the main results}
+
+\begin{theorem}[Finite-scale quantitative PET-box inequalities and degree-preserving invariance]\label{thm:pet}
+Let $(X,\B,\mu)$ be a probability space with a measure-preserving $\Z^r$-action $v\mapsto T^v$ ($r\ge 1$). Let $k\ge 1$, $D\ge 1$, and let $\PP=(P_1,\dots,P_k)\in(\Z^r[n])^k$ have $\max_m \deg(P_m)\le D$. Fix $l\in\{1,\dots,k\}$ such that $P_l$ is nonconstant and $P_l-P_m$ is nonconstant for every $m\ne l$.
+\begin{enumerate}[label=\textup{(\alph*)},leftmargin=2em]
+  \item \textbf{Universal interval PET-box bound.} There exist integers $M\ge 0$ and $L\ge 1$, a nonempty finite index set $S^*$ with signs $\sigma_\eta\in\{0,1\}$ ($\eta\in S^*$), nonzero polynomial vectors $R_0,\dots,R_{L-1}\in\Z^r[h_1,\dots,h_M]$ and phase shifts $c_\eta\in\Z^r[h_1,\dots,h_M]$ ($\eta\in S^*$) with $\deg_h(c_\eta-c_{\eta'})\ge 1$ for all distinct $\eta,\eta'\in S^*$, and a constant $C_{\PP}>0$ (all depending only on $\PP$ and $l$, not on $(X,\mu,T)$ or $N$) such that for every $N\ge 1$, every subinterval $I\subseteq[1,N]$, and all measurable $f_1,\dots,f_k:X\to\C$ with $|f_m|\le 1$, putting $G_{l,h}(x):=\prod_{\eta\in S^*}\conj^{\sigma_\eta}f_l(T^{c_\eta(h)}x)$,
+  \begin{equation}\label{eq:petL2}
+  \begin{aligned}
+    &\left\|\frac{1}{N}\sum_{n\in I}\prod_{m=1}^{k} f_m(T^{P_m(n)}x)\right\|_{L^2(X)}^{2^{M+L}} \\
+    &\qquad\le \frac{C_{\PP}}{N}
+      + \frac{C_{\PP}}{N^{M+L}}\sum_{h\in\{1,\dots,N-1\}^M}\sum_{u\in(-N,N)^L}
+        \left|\int_X \Delta_{T^{R_0(h)}}^{u_0}\cdots\Delta_{T^{R_{L-1}(h)}}^{u_{L-1}} G_{l,h}(x)\,d\mu(x)\right|
+  \end{aligned}
+  \end{equation}
+  (when $M=0$ the $h$-sum is omitted, $N^M=1$, and $|S^*|=1$; when $N=1$ the right-hand side is understood as $C_{\PP}$).
+  \item \textbf{Finite-interval Gowers moment bound.} For every integer $s\ge 1$, there exist integers $M_s\ge 0$ and $L_s\ge 1$, a nonempty finite index set $S^*_s$ with signs $\sigma_\eta\in\{0,1\}$, nonzero polynomial vectors $R_0,\dots,R_{L_s-1}\in\Z^r[v_1,\dots,v_{s+1},h_1,\dots,h_{M_s}]$ and phase shifts $c_\eta\in\Z^r[v,h]$ ($\eta\in S^*_s$) with $\deg_{v,h}(c_\eta-c_{\eta'})\ge 1$ for all distinct $\eta,\eta'\in S^*_s$, and a constant $C_{\PP,s}>0$ such that for every $N\ge 1$ and all $1$-bounded measurable $f_1,\dots,f_k$, putting $G_{l,v,h}(x):=\prod_{\eta\in S^*_s}\conj^{\sigma_\eta}f_l(T^{c_\eta(v,h)}x)$,
+  \begin{equation}\label{eq:petUk}
+  \begin{aligned}
+    &\left(\E_X\!\left[\|\tilde g_x\|_{U^{s+1}([1,N])}^{2^{s+1}}\right]\right)^{2^{M_s+L_s}} \\
+    &\qquad\le \frac{C_{\PP,s}}{N}
+      + \frac{C_{\PP,s}}{N^{s+1+M_s+L_s}}\!\!\sum_{\substack{v\in(-N,N)^{s+1}\\h\in\{1,\dots,N-1\}^{M_s}\\u\in(-N,N)^{L_s}}}
+        \left|\int_X \Delta_{T^{R_0(v,h)}}^{u_0}\cdots\Delta_{T^{R_{L_s-1}(v,h)}}^{u_{L_s-1}} G_{l,v,h}(x)\,d\mu(x)\right|
+  \end{aligned}
+  \end{equation}
+  (when $M_s=0$ the $h$-sum is omitted and $N^{M_s}=1$, while $|S^*_s|$ may exceed $1$; when $N=1$ the right-hand side is understood as $C_{\PP,s}$).
+  \item \textbf{Degree-preserving PET invariance.} Say that a homomorphism $\phi:\Z^r\to\Z$ is \emph{polynomially $l$-transverse for $\PP$} if
+  \begin{equation}\label{eq:polytrans}
+    \deg(\phi\circ P_l)=\deg(P_l)\ge 1 \qquad\text{and}\qquad
+    \deg\bigl(\phi\circ(P_l-P_m)\bigr)=\deg(P_l-P_m)\ge 1 \quad\text{for all } m\ne l.
+  \end{equation}
+  For every polynomially $l$-transverse $\phi:\Z^r\to\Z$, all output polynomials in \textup{(a)} and \textup{(b)} satisfy $\phi\circ R_a\not\equiv 0$ for every $a$, together with $\deg_h(\phi\circ(c_\eta-c_{\eta'}))\ge 1$ for all distinct $\eta,\eta'\in S^*$ in \textup{(a)} and $\deg_{v,h}(\phi\circ(c_\eta-c_{\eta'}))\ge 1$ for all distinct $\eta,\eta'\in S^*_s$ in \textup{(b)}.
+  \item \textbf{Free $\Z^r$-Haar lift for unitary cocycles.} Suppose $k\ge 3$, $i,j\in\{1,\dots,k\}\setminus\{l\}$ are distinct, $v\in\Z^r$ with $R:=T^v$, $q\in\Z[n]$ satisfies $P_i(n)-P_j(n)=q(n)v$ with $\deg(P_l-P_i)\ge\deg(q)$, and $A:X\to U(d_0)$ is measurable. Lifting $(X,\mu,T)$ to $(\widetilde X,\widetilde\mu,\widetilde T,\widetilde S_R)$ with $\widetilde X=X\times U(d_0)^{\Z^r}$, product Haar probability measure $\widetilde\mu=\mu\times m_{U(d_0)}^{\otimes\Z^r}$, coordinates $\omega=(\omega_z)_{z\in\Z^r}\in U(d_0)^{\Z^r}$, and $\widetilde T^w(x,\omega)=(T^w x,(\omega_{z+w})_{z\in\Z^r})$, $\widetilde S_R(x,\omega)=(T^v x,(A(T^z x)\omega_z)_{z\in\Z^r})$ splits $g_x^{(A)}(n)$ pointwise into $d_0$ untwisted $\Z^{r+1}$-polynomial products along the lifted tuple $\widetilde\PP=(\widetilde P_1,\dots,\widetilde P_k)\in(\Z^{r+1}[n])^k$ ($\widetilde P_i=(P_j,q)$ and $\widetilde P_m=(P_m,0)$ for $m\ne i$), whose slot-$l$ observable is $f_l(x)$ (independent of $\omega$) and for which $\widetilde\phi(w,m):=\phi(w+mv)$ remains polynomially $l$-transverse whenever $\phi$ satisfies \eqref{eq:polytrans}. Consequently, letting $(\widetilde M,\widetilde L,\widetilde S^*,\widetilde R_a,\widetilde c_\eta,C_{\widetilde\PP})$ and $(\widetilde M_s,\widetilde L_s,\widetilde S^*_s,\widetilde R_{a,s},\widetilde c_{\eta,s},C_{\widetilde\PP,s})$ be the PET parameters of $\widetilde\PP$ from parts~\textup{(a)}--\textup{(b)} (depending only on $(\PP,l,i,j,q)$) and setting $\rho(w,m):=w+mv\in\Z^r$, the bounds \eqref{eq:petL2} and \eqref{eq:petUk} hold for $g_x^{(A)}$ with these lifted parameters, with constants $d_0^{2^{\widetilde M+\widetilde L}}C_{\widetilde\PP}$ and $d_0^{2^{s+1+\widetilde M_s+\widetilde L_s}}C_{\widetilde\PP,s}$, and with slot-$l$ box integrals on $X$ along the projected polynomials $\rho\circ\widetilde R_a,\rho\circ\widetilde c_\eta\in\Z^r[h]$ (resp.\ $\rho\circ\widetilde R_{a,s},\rho\circ\widetilde c_{\eta,s}\in\Z^r[v,h]$). Moreover, for every polynomially $l$-transverse $\phi:\Z^r\to\Z$ (at least one always exists), $\phi\circ(\rho\circ\widetilde R_a)=\widetilde\phi\circ\widetilde R_a\not\equiv 0$ and $\deg_h(\phi\circ(\rho\circ(\widetilde c_\eta-\widetilde c_{\eta'})))\ge 1$ (resp.\ $\deg_{v,h}\ge 1$), so in particular $\rho\circ\widetilde R_a\not\equiv 0$ and $\deg_h(\rho\circ(\widetilde c_\eta-\widetilde c_{\eta'}))\ge 1$ (resp.\ $\deg_{v,h}\ge 1$) unconditionally.
+\end{enumerate}
+\end{theorem}
+
+Let $G$ be a finitely generated abelian group acting by measure-preserving transformations on $(X,\B,\mu)$, let $\phi:G\to\Z$ be a homomorphism, and let $(\F_m)_{m\in\Z}$ be a $G$-covariant $\phi$-filtration: an increasing family of sub-$\sigma$-algebras $\F_{m-1}\subseteq\F_m\subseteq\B$ satisfying
+\begin{equation}\label{eq:covfilt}
+  g^{-1}\F_m = \F_{m+\phi(g)} \qquad\text{for all } g\in G,\ m\in\Z,
+\end{equation}
+with join $\F_\infty:=\bigvee_{m\in\Z}\F_m$ and tail $\F_{-\infty}:=\bigcap_{m\in\Z}\F_m$. Given $T_1,\dots,T_r\in G$ defining a $\Z^r$-action $T^v=\prod_{j=1}^r T_j^{v_j}$, write $\phi_T:\Z^r\to\Z$ for the pulled-back homomorphism $\phi_T(v):=\phi(T^v)$. We say $\phi$ is \emph{polynomially $l$-transverse for $(\PP,T)$} if $\phi_T$ satisfies \eqref{eq:polytrans}.
+
+\begin{theorem}[Quantitative polynomial half-space peeling and nilsequence reduction]\label{thm:halfspace}
+Let $G$ be a finitely generated abelian group acting on $(X,\B,\mu)$, let $T_1,\dots,T_r\in G$, let $\PP=(P_1,\dots,P_k)\in(\Z^r[n])^k$ with $l\in\{1,\dots,k\}$ such that $P_l$ and $P_l-P_m$ ($m\ne l$) are nonconstant, and let $\phi:G\to\Z$ be polynomially $l$-transverse for $(\PP,T)$. Let $(\F_m)_{m\in\Z}$ be a $G$-covariant $\phi$-filtration, and let $f_1,\dots,f_k\in L^\infty(X,\mu)$ with $|f_m|\le 1$ (and optionally a cocycle $A:X\to U(d_0)$ as in Theorem~\ref{thm:pet}\textup{(d)}).
+\begin{enumerate}[label=\textup{(\alph*)},leftmargin=2em]
+  \item \textbf{Quantitative polynomial decay for $\phi$-martingale differences.} If $f_l=g\in L^\infty(\F_{m_0})$ satisfies $|g|\le 1$ and $\E[g\mid\F_{m_0-1}]=0$ for some $m_0\in\Z$, then there exist exponents $\gamma>0$ and $\gamma_s>0$ ($s\ge 1$) and constants $C,C_s>0$ (depending only on $(\PP,l)$, and on $(i,j,q,d_0)$ when a cocycle $A$ is present, but independent of $m_0$, $(\F_m)$, and $(X,\mu,T)$) such that for every $N\ge 1$ and every subinterval $I\subseteq[1,N]$,
+  \[
+    \left\|\frac{1}{N}\sum_{n\in I} g_x^{(A)}(n)\right\|_{L^2(X)} \le C N^{-\gamma}, \qquad
+    \E_X\!\left[\|\tilde g_x^{(A)}\|_{U^{s+1}([1,N])}^{2^{s+1}}\right] \le C_s N^{-\gamma_s}.
+  \]
+  \item \textbf{Pointwise Gowers and simultaneous nilsequence reduction.} If $f_l\in L^\infty(\F_\infty)$ satisfies $\E[f_l\mid\F_{-\infty}]=0$, then there exists a conull set $X_0\subseteq X$ such that for every $x\in X_0$:
+  \begin{enumerate}[label=\textup{(\roman*)},leftmargin=2em]
+    \item $\lim_{N\to\infty}\|\tilde g_x^{(A)}\|_{U^q([1,N])}=0$ for every integer $q\ge 1$;
+    \item $\lim_{N\to\infty}\frac{1}{N}\sum_{n=1}^{N} w_n\, g_x^{(A)}(n)=0$ simultaneously for every nilsequence $w=(w_n)$ of every finite step.
+  \end{enumerate}
+  \item \textbf{Joint polynomial half-space tail factor.} Assume $L^2(X,\mu)$ is separable, and let $\mathcal{C}_{l,\PP}$ be the collection of all full $G$-covariant $\phi$-filtrations ($\F_\infty=\B$) as $\phi:G\to\Z$ ranges over all homomorphisms polynomially $l$-transverse for $(\PP,T)$. Define the joint polynomial half-space tail factor $\Pi_{\mathrm{half},l,\PP}(X):=\bigcap_{\F\in\mathcal{C}_{l,\PP}}\F_{-\infty}$ (with $\Pi_{\mathrm{half},l,\PP}(X):=\B$ if $\mathcal{C}_{l,\PP}=\emptyset$). Then for every $f_l\in L^\infty(X,\mu)$ with $\E[f_l\mid\Pi_{\mathrm{half},l,\PP}(X)]=0$, conclusions \textup{(i)} and \textup{(ii)} of \textup{(b)} hold on a single conull set.
+\end{enumerate}
+\end{theorem}
+
+For a finitely generated abelian group $G$ acting on $(X,\B,\mu)$, let $\Pi_G(X)\subseteq\B$ be its Pinsker $\sigma$-algebra (generated by all finite measurable partitions $\QQ$ with $h_G(\QQ)=0$, adopting $\Pi_G(X):=\B$ when $G$ is finite).
+
+\begin{corollary}[Unconditional $\Z^r$-Pinsker reduction for arbitrary polynomial multiple ergodic averages]\label{cor:pinsker}
+Let $G$ be a finitely generated abelian group acting on $(X,\B,\mu)$, let $T_1,\dots,T_r\in G$, and let $\PP=(P_1,\dots,P_k)\in(\Z^r[n])^k$. Suppose $l\in\{1,\dots,k\}$ satisfies:
+\begin{quote}
+  the elements $T^{\lead(P_l)}$ (with $P_l$ nonconstant) and $T^{\lead(P_l-P_m)}$ (with $P_l-P_m$ nonconstant, for every $m\ne l$) all have infinite order in $G$.
+\end{quote}
+Then for all $f_1,\dots,f_k\in L^\infty(X,\mu)$ (and any cocycle $A:X\to U(d_0)$ as in Theorem~\ref{thm:pet}\textup{(d)}) with $\E[f_l\mid\Pi_G(X)]=0$, there is a conull set $X_0\subseteq X$ on which $\|\tilde g_x^{(A)}\|_{U^q([1,N])}\to 0$ for every $q\ge 1$ and $\frac{1}{N}\sum_{n=1}^N w_n g_x^{(A)}(n)\to 0$ simultaneously for all nilsequences $w$ of every finite step.
+
+In particular, if $(X,\B,\mu,G)$ has completely positive $G$-entropy ($\Pi_G(X)=\{\emptyset,X\}$) and every $P_m$ and $P_m-P_{m'}$ ($m\ne m'$) is nonconstant with $T^{\lead(P_m)}$ and $T^{\lead(P_m-P_{m'})}$ of infinite order in $G$ (including arbitrary equal-degree progressions $T^{a_1 p(n)},\dots,T^{a_k p(n)}$ with pairwise distinct $a_m\in\Z\setminus\{0\}$ and any nonconstant $p\in\Z[n]$ on any $K$-automorphism $T$), then for all $f_1,\dots,f_k\in L^\infty(X,\mu)$,
+\[
+  \lim_{N\to\infty}\frac{1}{N}\sum_{n=1}^{N} w_n \prod_{m=1}^{k} f_m(T^{P_m(n)}x)
+  = \left(\lim_{N\to\infty}\frac{1}{N}\sum_{n=1}^{N} w_n\right)\prod_{m=1}^{k}\int_X f_m\,d\mu
+\]
+holds on a single conull set simultaneously for all nilsequences $w$ of every finite step.
+\end{corollary}
+
+\begin{theorem}[Zero-$G$-entropy polynomial convergence: exact extensions, nonlinear quasigroup CAs, and principal algebraic $\Z^d$-actions]\label{thm:zeroent}\leavevmode
+\begin{enumerate}[label=\textup{(\alph*)},leftmargin=2em]
+  \item \textbf{Natural extensions of exact endomorphisms.} Let $\Phi:(X_0,\B_0,\mu_0)\to(X_0,\B_0,\mu_0)$ be a measure-preserving endomorphism of a standard probability space with tail $\TT(\Phi):=\bigcap_{m\ge 1}\Phi^{-m}\B_0$, let $h_1,\dots,h_{r-1}$ ($r\ge 1$; empty when $r=1$) be pairwise commuting automorphisms of $(X_0,\mu_0)$ commuting with $\Phi$, and let $(\widetilde X,\widetilde\B,\tilde\mu,\tilde\Phi,\tilde h_1,\dots,\tilde h_{r-1})$ be the natural extension with coordinate projection $\pi_0:\widetilde X\to X_0$. Let $\pi:(Y,\mu_Y)\to(\widetilde X,\tilde\mu)$ be any commuting $\Z^r$-extension carrying commuting invertible lifts $T_1,\dots,T_{r-1},S_0$ of $\tilde h_1,\dots,\tilde h_{r-1},\tilde\Phi$, and write
+  \[
+    T^{P_m(n)} := T_1^{Q_{m,1}(n)}\cdots T_{r-1}^{Q_{m,r-1}(n)} S_0^{p_m(n)}
+    \qquad\text{for } P_m(n) = (Q_m(n), p_m(n)) \in \Z^{r-1}[n]\times\Z[n]
+  \]
+  ($1\le m\le k$). Assume $\deg(p_l)\ge\max\{1,\deg(Q_l)\}$ and $\deg(p_l-p_m)\ge\max\{1,\deg(Q_l-Q_m)\}$ for all $m\ne l$. Then for all $f_1,\dots,f_k\in L^\infty(Y)$ (and any optional admissible cocycle $A:Y\to U(d_0)$ as in Theorem~\ref{thm:pet}\textup{(d)}) with $f_l=\tilde f_l\circ\pi$ and $\E[\tilde f_l\mid\pi_0^{-1}(\TT(\Phi))]=0$, we have both $\|\tilde g_y^{(A)}\|_{U^q([1,N])}\to 0$ (for all $q\ge 1$) and $\frac{1}{N}\sum_{n=1}^N w_n g_y^{(A)}(n)\to 0$ on a single conull set simultaneously for all nilsequences $w$. If $\Phi$ is exact ($\TT(\Phi)$ trivial), $Y=\widetilde X$, and $\deg(p_m)\ge\max\{1,\deg(Q_m)\}$ and $\deg(p_m-p_{m'})\ge\max\{1,\deg(Q_m-Q_{m'})\}$ for all $m\ne m'$, then
+  \[
+    \lim_{N\to\infty}\frac{1}{N}\sum_{n=1}^{N} w_n\prod_{m=1}^{k} f_m(T^{P_m(n)}x)
+    = \left(\lim_{N\to\infty}\frac{1}{N}\sum_{n=1}^{N} w_n\right)\prod_{m=1}^{k}\int_{\widetilde X} f_m\,d\tilde\mu
+  \]
+  holds on a single conull set simultaneously for all nilsequences $w$. In particular, this applies to the zero-$\Z^2$-entropy bipermutive cellular automaton $\Phi(x)_n=x_n*x_{n+1}$ on $(A_0^\Z,m_{A_0}^{\otimes\Z})$ (with uniform probability measure $m_{A_0}$) commuting with the spatial shift $\sigma$ for any finite quasigroup $(A_0,*)$ ($q_0=|A_0|\ge 2$), including an explicit order-$5$ non-associative loop non-isotopic to any group.
+  \item \textbf{Principal algebraic $\Z^d$-actions and polynomial Ledrappier squares.} Let $K\in\{\Z,\mathbb{F}_p\}$ ($p$ prime), $d\ge 2$, $R_d:=K[u_1^{\pm 1},\dots,u_d^{\pm 1}]$, and let $f\in R_d$ be irreducible, with compact Pontryagin dual $X_f:=\widehat{R_d/(f)}$, Haar measure $m_{X_f}$, and $\Z^d$-action $T^v$ dual to multiplication by $u^v$. Suppose a surjective homomorphism $\phi:\Z^d\to\Z$ (with adapted basis $u_1,\dots,u_{d-1},u_d$ so $\phi(v)=v_d$) writes $f=u_d^q\sum_{j=0}^{r_0} f_j(u')u_d^j$ ($q\in\Z$, $r_0\ge 1$, $u':=(u_1,\dots,u_{d-1})$, $f_j\in R_{d-1}:=K[u_1^{\pm 1},\dots,u_{d-1}^{\pm 1}]$) with $f_{r_0}\in R_{d-1}^\times$ and $f_0\in R_{d-1}\setminus(\{0\}\cup R_{d-1}^\times)$. Let $\pi:(Y,\mu_Y)\to(X_f,m_{X_f})$ be any commuting $\Z^d$-extension, and let $\PP=(P_1,\dots,P_k)\in(\Z^d[n])^k$ be such that $\phi$ is polynomially $l$-transverse for $\PP$. Then for all $f_1,\dots,f_k\in L^\infty(Y)$ (and any optional admissible cocycle $A:Y\to U(d_0)$ as in Theorem~\ref{thm:pet}\textup{(d)}) with $f_l=\tilde f_l\circ\pi$ and $\int_{X_f}\tilde f_l\,dm_{X_f}=0$, both $\|\tilde g_y^{(A)}\|_{U^q([1,N])}\to 0$ (for all $q\ge 1$) and $\frac{1}{N}\sum_{n=1}^N w_n g_y^{(A)}(n)\to 0$ hold on a single conull set simultaneously for all nilsequences $w$.
+
+  In particular, on Ledrappier's zero-$\Z^2$-entropy three-dot system $X_{\mathrm{Led}}=\widehat{R_2/(1+u_1+u_2)}$ over $K=\mathbb{F}_2$, for any nonconstant polynomials $p_1,p_2,p_3\in\Z[n]$ satisfying $\deg(2p_3-p_1)=\max\{\deg p_3,\deg p_1\}$ and $\deg(2p_3-p_2)=\max\{\deg p_3,\deg p_2\}$ (in particular for every homogeneous polynomial square $p_1=p_2=p_3=p\in\Z[n]$ of any degree $\ge 1$, and for every triple of pairwise distinct degrees):
+  \begin{enumerate}[label=\textup{(\roman*)},leftmargin=2em]
+    \item for every $f_1,f_2,f_3\in L^\infty(X_{\mathrm{Led}})$,
+    \begin{multline*}
+      \lim_{N\to\infty}\frac{1}{N}\sum_{n=1}^{N} w_n\, f_1(T_1^{p_1(n)}x)\,f_2(T_2^{p_2(n)}x)\,f_3\bigl((T_1T_2)^{p_3(n)}x\bigr) \\
+      = \left(\lim_{N\to\infty}\frac{1}{N}\sum_{n=1}^{N} w_n\right)\prod_{m=1}^{3}\int_{X_{\mathrm{Led}}} f_m\,dm_{X_{\mathrm{Led}}}
+    \end{multline*}
+    holds on a single conull set simultaneously for all nilsequences $w$ of every finite step;
+    \item on every commuting extension $\pi:Y\to X_{\mathrm{Led}}$, the third slot $f_3\circ\pi$ reduces unconditionally to $\int f_3\,dm_{X_{\mathrm{Led}}}$ simultaneously for all nilsequences $w$ (and under any unitary cocycle twist along $T_1^{p_1(n)}T_2^{-p_2(n)}$ whenever $p_1=p_2=p_3=p$ or $(p_1,p_2,p_3)$ satisfies the cocycle hypotheses of Theorem~\ref{thm:pet}\textup{(d)}).
+  \end{enumerate}
+\end{enumerate}
+\end{theorem}
+
+\begin{theorem}[Quantitative polynomial multiple mixing, Gaussian $\Z^r$-actions, and zero-entropy singular Salem--Cantor measures]\label{thm:gauss}
+Let $r\ge 1$, $k\ge 1$, and let $\PP=(P_1,\dots,P_k)\in(\Z^r[n])^k$ with $l\in\{1,\dots,k\}$ such that $P_l$ and $P_l-P_m$ ($m\ne l$) are nonconstant. For any optional admissible unitary cocycle twist $g_y^{(A)}(n)$ as in Theorem~\ref{thm:pet}\textup{(d)}, let $(M,L,S^*)$ and $(M_s,L_s,S^*_s)$ denote the PET parameters of $\PP$ from Theorem~\ref{thm:pet}\textup{(a)}--\textup{(b)} when no cocycle is present, and the lifted PET parameters $(\widetilde M,\widetilde L,\widetilde S^*)$ and $(\widetilde M_s,\widetilde L_s,\widetilde S^*_s)$ of $\widetilde\PP$ from Theorem~\ref{thm:pet}\textup{(d)} when a cocycle $A$ is present.
+\begin{enumerate}[label=\textup{(\alph*)},leftmargin=2em]
+  \item \textbf{Quantitative multiple-mixing criterion.} Let $(X,\B,\mu,T)$ be a $\Z^r$-action, let $\pi:(Y,\mu_Y)\to(X,\mu)$ be any commuting $\Z^r$-extension, and set $\Delta(F):=\min_{u\ne w\in F}\|u-w\|_\infty$ for finite $F\subset\Z^r$. Suppose there is a subset $\mathcal{D}\subset L^\infty_0(X):=\{f\in L^\infty(X):\int_X f\,d\mu=0\}$ whose linear span is dense in $L^2_0(X):=\{f\in L^2(X):\int_X f\,d\mu=0\}$ such that for $K:=2^L|S^*|$ (resp.\ for infinitely many $s\ge 1$ with $K_s:=2^{L_s}|S^*_s|$), every $f\in\mathcal{D}$ satisfies, for some constant $C_f>0$ (possibly depending on $s$ in the second case),
+  \begin{equation}\label{eq:qmix}
+    \left|\int_X \prod_{v\in F} f^{\epsilon_v}(T^v x)\,d\mu(x)\right| \le C_f\bigl(\log(2+\Delta(F))\bigr)^{-\beta}
+  \end{equation}
+  for all $F\subset\Z^r$ with $|F|=K$ (resp.\ $|F|=K_s$) and all $\epsilon_v\in\{1,\conj\}$ (writing $f^1:=f$ and $f^{\conj}:=\overline{f}$), where $\beta>2^{M+L-1}$ (resp.\ $\beta>2^{M_s+L_s}$, possibly depending on $s$). Then for all $f_1,\dots,f_k\in L^\infty(Y)$ with $f_l=\tilde f_l\circ\pi$ and $\tilde f_l\in L^\infty_0(X)$: in the first case $\frac{1}{N}\sum_{n=1}^N g_y^{(A)}(n)\to 0$ a.e.; in the second case $\|\tilde g_y^{(A)}\|_{U^q([1,N])}\to 0$ for every $q\ge 1$ and $\frac{1}{N}\sum_{n=1}^N e(Q(n))g_y^{(A)}(n)\to 0$ simultaneously for all real polynomials $Q\in\R[n]$ on a single conull set.
+  \item \textbf{Gaussian $\Z^r$-actions with polynomial (or fast logarithmic) spectral decay.} Let $(X_{\mathrm{dec}},\mu_{\mathrm{dec}},T)$ be a stationary real Gaussian $\Z^r$-action with symmetric Borel spectral measure $\sigma_{\mathrm{dec}}$ on $\T^r$ ($\widehat{\sigma_{\mathrm{dec}}}(w)=\int_{\T^r}e(w\cdot\theta)\,d\sigma_{\mathrm{dec}}(\theta)$). Let $(Z,\mu_Z,Q)$ be an arbitrary $\Z^r$-action, set $Y_0:=Z\times X_{\mathrm{dec}}$, and let $\pi:(Y,\mu_Y)\to(Y_0,\mu_Z\times\mu_{\mathrm{dec}})$ be any commuting $\Z^r$-extension.
+  \begin{enumerate}[label=\textup{(\roman*)},leftmargin=2em]
+    \item If $|\widehat{\sigma_{\mathrm{dec}}}(w)|\le C(\log(2+\|w\|_\infty))^{-\alpha}$ for some $C>0$ and $\alpha>2^{M}/|S^*|$ (in particular $\alpha>2^{M}$), then for all $f_m\in L^\infty(Y)$ ($m\ne l$) and every $f_l=\tilde f_l\circ\pi$ with $\tilde f_l\in L^\infty(Y_0)$ and $\E[\tilde f_l\mid Z]=0$, we have $\lim_{N\to\infty}\frac{1}{N}\sum_{n=1}^N g_y^{(A)}(n)=0$ a.e.
+    \item If $|\widehat{\sigma_{\mathrm{dec}}}(w)|\le C(1+\|w\|_\infty)^{-\delta}$ for some $C>0$ and \emph{any} $\delta>0$, then for all $f_m\in L^\infty(Y)$ ($m\ne l$) and every $f_l=\tilde f_l\circ\pi$ with $\tilde f_l\in L^\infty(Y_0)$ and $\E[\tilde f_l\mid Z]=0$, there is a single conull set $Y_*\subseteq Y$ on which $\|\tilde g_y^{(A)}\|_{U^q([1,N])}\to 0$ for every $q\ge 1$ and $\frac{1}{N}\sum_{n=1}^N w_n g_y^{(A)}(n)\to 0$ simultaneously for all nilsequences $w$ of every finite step.
+  \end{enumerate}
+  \item \textbf{Mixed atomic-plus-decaying Gaussian actions and zero-entropy singular Salem--Cantor actions.} Let $(X_\sigma,\mu_\sigma,T)$ be a stationary real Gaussian $\Z^r$-action whose spectral measure decomposes as $\sigma=\sigma_{\mathrm{at}}+\sigma_{\mathrm{dec}}$, where $\sigma_{\mathrm{at}}$ is purely atomic and $|\widehat{\sigma_{\mathrm{dec}}}(w)|=O((1+\|w\|_\infty)^{-\delta})$ for some $\delta>0$. If every $P_m$ and $P_m-P_{m'}$ ($m\ne m'$) is nonconstant, then for all $f_1,\dots,f_k\in L^\infty(X_\sigma)$ the averages $\frac{1}{N}\sum_{n=1}^N w_n \prod_{m=1}^k f_m(T^{P_m(n)}x)$ converge on a single conull set simultaneously for all nilsequences $w$ of every finite step, with the same limit as the projected functions $\E[f_m\mid X_{\sigma_{\mathrm{at}}}]$, where $X_{\sigma_{\mathrm{at}}}$ denotes the pure-point-spectrum atomic Gaussian factor in the canonical direct-product splitting $X_\sigma\cong X_{\sigma_{\mathrm{at}}}\times X_{\sigma_{\mathrm{dec}}}$.
+
+  Moreover, there exists a symmetric purely singular probability measure $\nu\perp m_{\T}$ on $\T$ (constructed via a self-contained randomized Salem--Cantor tree) satisfying $|\hat\nu(n)|\le C(1+|n|)^{-1/9}$ for some $C>0$ and all $n\in\Z$. For every $r\ge 1$, the Gaussian $\Z^r$-action with $\sigma_{\mathrm{dec}}=\nu^{\otimes r}$ has purely singular first-chaos spectral measure $\nu^{\otimes r}\perp m_{\T^r}$, zero $\Z^r$-entropy $h_{\Z^r}(X_{\sigma_{\mathrm{dec}}})=0$, full half-space tail $\TT_\phi(\QQ):=\bigcap_{m\in\Z}\bigvee_{\phi(n)\le m}T^{-n}\QQ=\QQ^{\Z}:=\bigvee_{n\in\Z}T^{-n}\QQ$ for every finite partition $\QQ$ and every nonzero $\phi:\Z\to\Z$ when $r=1$ (strictly separating Theorem~\ref{thm:gauss} from Theorem~\ref{thm:halfspace}), yet satisfies unconditional simultaneous-nilsequence pointwise convergence for every polynomial tuple $\PP\in(\Z^r[n])^k$ with all $P_m$ and $P_m-P_{m'}$ ($m\ne m'$) nonconstant.
+\end{enumerate}
+\end{theorem}
+
+\begin{theorem}[Sharpness of polynomial $l$-transversality and degree-preservation]\label{thm:sharp}\leavevmode
+\begin{enumerate}[label=\textup{(\alph*)},leftmargin=2em]
+  \item \textbf{Failure when polynomial $l$-transversality fails at a single index.} For any nonconstant $p\in\Z[n]$, on $X=X_1\times X_2$ ($X_1=X_2=\{-1,1\}^\Z$ with fair product measure, points $x=(x_1,x_2)$, left shifts $S,Q$, and $\B(X_1)$ pulled back to $X$), set $T_1=S\times\mathrm{id}$, $T_2=\mathrm{id}\times Q$, $P_1(n)=(p(n),0)$, $P_2(n)=(0,p(n))$, $P_3(n)=(p(n),p(n))$, and $\phi(a,b)=b$. Then $\phi\circ(P_3-P_2)\equiv 0$ violates \eqref{eq:polytrans} at the single index $m=2$, the full covariant $\phi$-filtration $\F_m=\B(X_1)\vee\sigma((x_2)_j:j\le m)$ has tail $\F_{-\infty}=\B(X_1)$, and $T_1T_2$ is Bernoulli with trivial Pinsker factor $\Pi(T_1T_2)$, yet $f_1=(x_1)_0$, $f_2=(x_2)_0$, $f_3=(x_1)_0(x_2)_0$ satisfy $\E[f_3\mid\F_{-\infty}]=\E[f_3\mid\Pi(T_1T_2)]=0$, while $f_1(T^{P_1(n)}x)\,f_2(T^{P_2(n)}x)\,f_3(T^{P_3(n)}x)=1$ identically.
+  \item \textbf{Failure of PET degree-preservation when $\deg(\phi\circ P_l)<\deg(P_l)$.} On the same system with $P_1(n)=(n^2,n)$, $P_2(n)=(n^2,0)$, $l=1$, and $\phi(a,b)=b$, we have $\phi\circ P_1(n)=n$ and $\phi\circ(P_1-P_2)(n)=n$ both nonconstant, yet $\deg(\phi\circ P_1)=1<2=\deg(P_1)$. One PET step produces a linear box direction $R(h)=(2h,0)$ with $\phi(R(h))\equiv 0$, for which $\Delta_{T^{R(h)}}^u f_1$ cancels the $\phi$-martingale factor $(x_2)_0$ of $f_1(x)=(x_1)_0(x_2)_0$ identically for all $u\in\Z$.
+\end{enumerate}
+\end{theorem}
+
+The rest of the paper is organized as follows. After a brief overview of the main proof mechanisms, Section~\ref{sec:pet} establishes the finite-interval Gowers properties, Calder\'on transference of~\cite{MST}, the polynomial small-value count, Proposition~\ref{prop:sympet}, and Theorem~\ref{thm:pet}. Section~\ref{sec:halfspace} proves Theorem~\ref{thm:halfspace}, Lemma~\ref{lem:crs}, and Corollary~\ref{cor:pinsker}. Section~\ref{sec:zeroent} proves Theorem~\ref{thm:zeroent}, including the explicit order-$5$ non-associative loop cellular automaton and polynomial Ledrappier squares. Section~\ref{sec:gauss} proves Lemma~\ref{lem:edgecover} and Theorems~\ref{thm:gauss} and~\ref{thm:sharp}.
+
+\section*{Idea of the proof}
+
+All results in this paper flow from a single quantitative polynomial-exhaustion mechanism that we call \emph{degree-preserving PET peeling} (Proposition~\ref{prop:sympet} and Theorem~\ref{thm:pet}\textup{(c)}), paired with finite-scale Gowers norms, polynomial maximal transference, and an exact Gaussian edge-cover identity.
+
+\paragraph{Degree-preserving PET peeling and the free Haar cocycle lift.}
+In classical polynomial exhaustion (PET), repeated van der Corput differencing reduces a polynomial configuration to a linear one, but arbitrary projections can drop polynomial degrees and collapse box directions to zero. We perform PET \emph{symbolically} in the polynomial ring $\Z^r[n,y,h]$ at finite scale $N$ (taking $H=N$ in finite-scale van der Corput, with no auxiliary scale parameter) while tracking a three-part \emph{degree-preservation invariant} \textup{(P1)}--\textup{(P3)} relative to a linear homomorphism $\phi:\Z^r\to\Z$: whenever $\deg(\phi\circ P_l)=\deg(P_l)$ and $\deg(\phi\circ(P_l-P_m))=\deg(P_l-P_m)$ for all $m\ne l$, every step preserves the full $n$-degree under $\phi$ for all target polynomials and all target-versus-other differences, so at the linear base case every box direction $\phi\circ R_a$ is nonzero and every distinct pair of target phase shifts satisfies $\deg_h(\phi\circ(c_\eta-c_{\eta'}))\ge 1$ (resp.\ $\deg_{v,h}\ge 1$ for Gowers moments). In contrast to degree lowering, no target degree is lost to cancellation under $\phi$. To incorporate a unitary cocycle twist $[A_{q(n)}(T^{P_j(n)}x)]_{ab}$ along $P_i-P_j=q(n)v$ ($i,j\ne l$, $\deg(P_l-P_i)\ge\deg(q)$) without any infinite-order assumption, we lift the action to $X\times U(d_0)^{\Z^r}$ with independent Haar fibers; unitarity splits the twist into $d_0$ untwisted $\Z^{r+1}$-polynomial products whose slot-$l$ observable stays $f_l(x)$, and $\widetilde\phi(w,m)=\phi(w+mv)$ preserves \textup{(P1)}--\textup{(P3)}.
+
+\paragraph{Transverse polynomial half-space peeling, Pinsker reduction, and zero-entropy actions.}
+For any polynomially $l$-transverse $\phi$ and covariant $\phi$-filtration $(\F_m)$, every non-degenerate box integral of a bounded $\phi$-martingale difference $g\in L^\infty(\F_{m_0})$ with $\E[g\mid\F_{m_0-1}]=0$ has a unique cube vertex $(\epsilon^*,\eta^*)$ maximizing the separable $\phi$-shift $\phi_T(c_\eta)+\sum_a \epsilon_a u_a\phi_T(R_a)$, so conditioning on the immediately preceding filtration level kills the integral identically (Theorem~\ref{thm:halfspace}). The polynomial small-value count (Lemma~\ref{lem:polycount}\textup{(c)}) bounds the degenerate fraction of tuples by $O(1/N)$, yielding quantitative polynomial decay $O(N^{-\gamma})$ in $L^2$-norm and $O(N^{-\gamma_s})$ in every $2^{s+1}$-th Gowers moment. Transferring from finite martingale sums to general $f_l\in L^\infty(\F_\infty)$ with $\E[f_l\mid\F_{-\infty}]=0$ uses Calder\'on transference of the Mirek--Stein--Trojan $\ell^2(\Z^r)$ polynomial maximal inequality~\cite{MST} and asymmetric single-slot Gowers stability (requiring no $L^\infty$-bound on the approximant), while applying the same peeling to $q$-fold differences verifies the Host--Kra nilsequence criterion~\cite{HK}. A short conditional-entropy comparison in reverse lexicographic order places every finite-partition half-space tail of a $\Z^r$-action inside $\Pi_{\Z^r}(X)$ (Lemma~\ref{lem:crs}); absorbing finite torsion then gives unconditional $G$-Pinsker reduction whenever the leading shifts have infinite order (Corollary~\ref{cor:pinsker}). Inside zero $G$-entropy, trivial transverse tails persist for exact endomorphism extensions (including bipermutive quasigroup cellular automata) and for irreducible principal algebraic $\Z^d$-actions with an exposed unit vertex and nonzero non-unit opposite face via Krull's intersection theorem and Pontryagin duality, settling polynomial Ledrappier squares (Theorem~\ref{thm:zeroent}).
+
+\paragraph{Gaussian edge covers and zero-entropy singular Salem--Cantor measures.}
+On a stationary real Gaussian $\Z^r$-action with spectral measure $\sigma=\sigma_{\mathrm{at}}+\sigma_{\mathrm{dec}}$, the exact edge-cover identity (Lemma~\ref{lem:edgecover}) bounds each box integral of $2^L|S^*|$ centered Gaussian exponentials by $O(\delta_{\mathrm{cov}}^{2^{L-1}|S^*|})$ (where $\delta_{\mathrm{cov}}$ is the maximum off-diagonal covariance) outside an $O(N^{-1/2})$ fraction of near-collision tuples controlled by Lemma~\ref{lem:polycount}\textup{(c)} and positive-degree vertex separation. Any polynomial spectral decay $|\widehat{\sigma_{\mathrm{dec}}}(w)|=O((1+\|w\|_\infty)^{-\delta})$ ($\delta>0$) therefore forces polynomial decay of every Gowers moment and every centered $q$-fold correlation (whereas PET depth $M_s$ grows with $s$, limiting logarithmic decay to the explicit PET threshold $\alpha>2^M/|S^*|$), reducing simultaneously for all nilsequences to the atomic factor $X_{\sigma_{\mathrm{at}}}$, which is solved by Leibman's theorem~\cite{Leibman} on a nilmanifold--circle product and recursive sequential $L^2$-telescoping. A self-contained randomized Salem--Cantor tree constructs a symmetric singular measure $\nu\perp m_\T$ with $|\hat\nu(n)|=O((1+|n|)^{-1/9})$ whose product Gaussian action $X_{\nu^{\otimes r}}$ has zero $\Z^r$-entropy and full $r=1$ half-space tails, separating Theorem~\ref{thm:gauss} from Theorem~\ref{thm:halfspace}.
+
+\section{Gowers tools, polynomial maximal transference, small-value counts, and Proof of Theorem~\ref{thm:pet}}\label{sec:pet}
+
+We begin by collecting the finite-interval Gowers properties, Calder\'on transference of~\cite[Theorem~C]{MST}, finite-scale van der Corput, and the polynomial small-value count lemma.
+
+\begin{lemma}[Gowers seminorms, Host--Kra criterion, and $\Z^r$-polynomial maximal inequality]\label{lem:tools}\leavevmode
+\begin{enumerate}[label=\textup{(\alph*)},leftmargin=2em]
+  \item \textbf{Positivity, Gowers--Cauchy--Schwarz, and monotonicity.} For every $N\ge 1$, every $q\ge 1$, and every $a:\Z\to\C$ supported on $[1,N]$, the quantity $\|a\|_{U^q([1,N])}\ge 0$ is well-defined and satisfies the triangle inequality, the Gowers--Cauchy--Schwarz inequality ($q\ge 2$)
+  \begin{equation}\label{eq:gcs}
+    \left|\frac{1}{N^{q+1}}\sum_{n\in\Z}\sum_{h\in\Z^q}\prod_{\epsilon\in\{0,1\}^q}\conj^{|\epsilon|}a_\epsilon(n+\epsilon\cdot h)\right|
+    \le \prod_{\epsilon\in\{0,1\}^q}\|a_\epsilon\|_{U^q([1,N])},
+  \end{equation}
+  and monotonicity
+  \begin{equation}\label{eq:gmono}
+    \|a\|_{U^q([1,N])} \le 2^{1/4}\|a\|_{U^{q+1}([1,N])} \qquad (q\ge 1).
+  \end{equation}
+  \item \textbf{Asymmetric single-slot $L^1$-stability.} If $a,b:\Z\to\C$ are supported on $[1,N]$ and $|a(n)|\le M$ for all $n$ (with \emph{no} uniform bound on $b$), then for every $q\ge 1$, $\|a\|_{U^q([1,N])}\le 2^{q/2^q}M$ and
+  \begin{equation}\label{eq:gl1asym}
+    \|a\|_{U^q([1,N])}^{2^q}
+    \le \|b\|_{U^q([1,N])}\|a\|_{U^q([1,N])}^{2^q-1}
+      + 2^q M^{2^q-1}\frac{1}{N}\sum_{n=1}^{N}|a(n)-b(n)|.
+  \end{equation}
+  In particular, if $|a|,|b|\le M$, then $\|a-b\|_{U^q([1,N])}\le (2^{q+2^q-1}M^{2^q-1})^{2^{-q}}\bigl(\frac{1}{N}\sum_{n=1}^N |a(n)-b(n)|\bigr)^{2^{-q}}$.
+  \item \textbf{Host--Kra nilsequence criterion.} Let $a:\N\to\C$ satisfy $|a(n)|\le 1$ and fix $q\ge 1$. If
+  \begin{equation}\label{eq:hkcond}
+    \lim_{H\to\infty}\limsup_{N\to\infty}\frac{1}{H^q}\sum_{h_1,\dots,h_q=0}^{H-1}
+    \left|\frac{1}{N}\sum_{n=1}^{N}\prod_{\epsilon\in\{0,1\}^q}\conj^{|\epsilon|}a(n+\epsilon\cdot h)\right| = 0,
+  \end{equation}
+  then $\lim_{N\to\infty}\frac{1}{N}\sum_{n=1}^N w_n a(n)=0$ for every $(q-1)$-step nilsequence $w$ (and for $w\equiv 1$ when $q=1$).
+  \item \textbf{Multidimensional polynomial $L^2$ maximal inequality.} For every $\Z^r$-action $(X,\B,\mu,T)$ and every polynomial $P\in\Z^r[n]$, there exists a constant $C_{P,r}>0$ (depending only on $r$ and $\deg P$) such that for every $h\in L^2(X,\mu)$,
+  \begin{equation}\label{eq:mstmax}
+    \left\|\sup_{N\ge 1}\frac{1}{N}\sum_{n=1}^{N}|h(T^{P(n)}x)|\right\|_{L^2(X)} \le C_{P,r}\|h\|_{L^2(X)}.
+  \end{equation}
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+Parts~(a)--(c) are self-contained and standard; we give the brief complete verifications for completeness.
+
+\emph{Part~\textup{(a)}.} For $q=2$, substituting $m=n+h_2$ yields
+\[
+  \|a\|_{U^2([1,N])}^4 = \frac{1}{N}\sum_{h_1\in\Z}\left|\frac{1}{N}\sum_{n\in\Z}(\Delta_{h_1}a)(n)\right|^2 \ge 0.
+\]
+Grouping over $(n,h_1,\dots,h_{q-1})$ gives the recursion
+\begin{equation}\label{eq:grec}
+  \|a\|_{U^q([1,N])}^{2^q} = \frac{1}{N}\sum_{h_q\in\Z}\|\Delta_{h_q}a\|_{U^{q-1}([1,N])}^{2^{q-1}} \qquad (q\ge 2),
+\end{equation}
+proving non-negativity inductively, with at most $2N-1<2N$ nonzero shifts $|h_q|<N$ since $\supp(a)\subseteq[1,N]$. For \eqref{eq:gcs}, writing $\epsilon=(\epsilon',\epsilon_q)$ and changing variables $(n,h_q)\leftrightarrow(n_0,n_1)=(n,n+h_q)$ on $\Z^2$ factors the inner sum into $\epsilon_q=0$ and $\epsilon_q=1$ faces; applying Cauchy--Schwarz in $h'\in\Z^{q-1}$ duplicates each face, and iterating over all $q$ coordinates yields \eqref{eq:gcs}, which in turn gives the triangle inequality by expanding $\|a+b\|_{U^q}^{2^q}$. For \eqref{eq:gmono}, when $q=1$, Cauchy--Schwarz over $|h_1|<N$ ($<2N$ terms) gives $\|a\|_{U^1}^2 = N^{-2}\sum_{|h_1|<N}\sum_n (\Delta_{h_1}a)(n) \le \sqrt{2}\|a\|_{U^2}^2$, so $M_1=2^{1/4}$. Inductively via \eqref{eq:grec} and Cauchy--Schwarz over $|h_q|<N$, $\|a\|_{U^q}^{2^q}\le M_{q-1}^{2^{q-1}}\sqrt{2}\|a\|_{U^{q+1}}^{2^q}$, giving $M_q=M_{q-1}^{1/2}2^{1/2^{q+1}}\le 2^{1/8}\cdot 2^{1/8}=2^{1/4}$ for all $q\ge 2$.
+
+\emph{Part~\textup{(b)}.} For $q=1$, $\|a\|_{U^1}\le M\le 2^{1/2}M$ and multiplying $\|a\|_{U^1}\le\|b\|_{U^1}+N^{-1}\sum_{n=1}^N|a(n)-b(n)|$ by $\|a\|_{U^1}\le M$ yields \eqref{eq:gl1asym}. For $q\ge 2$, $\supp(a)\subseteq[1,N]$ forces $n\in[1,N]$ and $|h_j|<N$ (at $\epsilon=e_j$), giving $<N(2N)^q$ terms and $\|a\|_{U^q}\le 2^{q/2^q}M$. Splitting only the $\epsilon=0$ vertex as $a=b+(a-b)$ gives
+\[
+  \|a\|_{U^q([1,N])}^{2^q} = \langle b,a,\dots,a\rangle_{U^q} + \langle a-b,a,\dots,a\rangle_{U^q}.
+\]
+By \eqref{eq:gcs} the first term is at most $\|b\|_{U^q}\|a\|_{U^q}^{2^q-1}$; in the second, $\supp(a-b)\subseteq[1,N]$ forces $n\in[1,N]$ and $\supp(a)\subseteq[1,N]$ at $\epsilon=e_j$ forces $|h_j|<N$, so bounding the $2^q-1$ copies of $a$ by $M$ yields $2^q M^{2^q-1}N^{-1}\sum_{n=1}^N|a(n)-b(n)|$. Applying \eqref{eq:gl1asym} to $(a-b,0)$ with bound $2M$ gives the second claim.
+
+\emph{Part~\textup{(c)}.} For $q=1$, shifting $n\mapsto n+h$ ($0\le h<H\le N$) incurs error $\le 2h/N<2H/N$; Cauchy--Schwarz in $n\in[1,N]$ and shifting by $\min(h,h')$ (error $<2H/N$ per pair, with at most $2H$ pairs per separation $d=|h-h'|$) give
+\[
+  \limsup_{N\to\infty}\left|\frac{1}{N}\sum_{n=1}^{N} a(n)\right|^2
+  \le 2\limsup_{N\to\infty}\frac{1}{H}\sum_{d=0}^{H-1}\left|\frac{1}{N}\sum_{n=1}^{N} a(n)\overline{a(n+d)}\right|\xrightarrow[H\to\infty]{} 0
+\]
+by \eqref{eq:hkcond}. For $q\ge 2$, extend $a$ by $0$ on $\Z\setminus\N$ and suppose $|N_j^{-1}\sum_{n=1}^{N_j} w_n a(n)|\ge\eta>0$ along $N_j\to\infty$ for a $(q-1)$-step nilsequence $w$. By diagonal extraction over the countable set $\Z^q$, pass to a subsequence $I=(I_{j_m})$ ($I_j=[1,N_j]$) on which $a$ satisfies property $P(q)$ of~\cite[Definition~2.1]{HK}, with limits $c_h(I,a)$. Since $n+\epsilon\cdot h\ge 1$ for $n\ge 1$ and $h\in\{0,\dots,H-1\}^q$, \eqref{eq:hkcond} yields $\lim_{H\to\infty} H^{-q}\sum_{h\in\{0,\dots,H-1\}^q} c_h(I,a)=0$, so $\|a\|_{I,q}=0$ by~\cite[Proposition~2.2 and Definition~2.3]{HK}. Then~\cite[Corollary~2.14]{HK} yields $\eta\le c(w,\delta)\|a\|_{I,q}+\delta\|a\|_\infty\le\delta$ for every $\delta>0$, a contradiction.
+
+\emph{Part~\textup{(d)}.} If $\deg(P)=0$, then \eqref{eq:mstmax} holds trivially with $C_{P,r}=1$. Assume $\deg(P)\ge 1$ and set $P_0(n):=P(n)-P(0)$, so $P_0(0)=0$. By Mirek, Stein, and Trojan~\cite[Theorem~C]{MST} (proved in full in~\cite[\S4]{MST}, applied with $k=1$, $d_0=r$, $p=2$, and polynomial mapping $-P_0:\Z\to\Z^r$ on scalar sequences), there is $C_{P,r}>0$ independent of the coefficients of $P_0$ such that for every $F\in\ell^2(\Z^r)$,
+\[
+  \Bigl\|\sup_{N\ge 1}\Bigl|\frac{1}{N}\sum_{n=1}^{N} F(v+P_0(n))\Bigr|\Bigr\|_{\ell^2(\Z^r)}
+  \le C_{P,r}\|F\|_{\ell^2(\Z^r)}.
+\]
+Fix $N_0\ge 1$, set $R:=\max_{1\le n\le N_0}\|P_0(n)\|_\infty$, and for any $L\ge 1$ and $x\in X$ define $F_x(v):=|h(T^{P(0)+v}x)|\ind_{[-L-R,L+R]^r}(v)\in\ell^2(\Z^r)$. For every $v\in[-L,L]^r$ and $1\le N\le N_0$, we have $v+P_0(n)\in[-L-R,L+R]^r$ for all $1\le n\le N$, so $N^{-1}\sum_{n=1}^N |h(T^{v+P(n)}x)| = N^{-1}\sum_{n=1}^N F_x(v+P_0(n))$. Applying the $\ell^2(\Z^r)$ bound to $F_x$, integrating over $x\in X$, and using $\Z^r$-invariance of $\mu$ give
+\[
+  (2L+1)^r \int_X\Bigl(\sup_{1\le N\le N_0}\frac{1}{N}\sum_{n=1}^{N}|h(T^{P(n)}x)|\Bigr)^2 d\mu(x)
+  \le C_{P,r}^2 (2L+2R+1)^r \|h\|_{L^2(X)}^2.
+\]
+Dividing by $(2L+1)^r$, letting $L\to\infty$, and then letting $N_0\to\infty$ by monotone convergence yield \eqref{eq:mstmax}.
+\end{proof}
+
+Next we record our finite-scale van der Corput inequality with $H=N$, the linear finite-scale box-seminorm bound, and the polynomial small-value count lemma.
+
+\begin{lemma}[Finite-scale van der Corput, linear box bound, and polynomial small-value count]\label{lem:polycount}\leavevmode
+\begin{enumerate}[label=\textup{(\alph*)},leftmargin=2em]
+  \item \textbf{Finite-scale van der Corput ($H=N$).} For every $N\ge 1$, every subinterval $I\subseteq[1,N]$, and any $F_1,\dots,F_N\in L^\infty(X,\mu)$ with $|F_n|\le 1$, putting $I_h:=I\cap(I-h)$ for $1\le h\le N-1$,
+  \begin{equation}\label{eq:vdc}
+    \left\|\frac{1}{N}\sum_{n\in I} F_n\right\|_{L^2(X)}^2
+    \le \frac{2}{N} + \frac{4}{N}\sum_{h=1}^{N-1}
+        \left|\frac{1}{N}\sum_{n\in I_h}\int_X F_{n+h}(x)\overline{F_n(x)}\,d\mu(x)\right|.
+  \end{equation}
+  \item \textbf{Linear finite-scale box-seminorm bound.} Let $S_0,\dots,S_{L-1}$ ($L\ge 1$) be commuting invertible measure-preserving transformations on $(X,\B,\mu)$, and let $g_0,\dots,g_{L-1}\in L^\infty(X,\mu)$ satisfy $|g_a|\le 1$. Setting $R_0:=S_0$ and $R_a:=S_0 S_a^{-1}$ ($1\le a\le L-1$), for every $N\ge 1$ and every weight sequence $w:\N\to\C$ with $|w_n|\le 1$,
+  \begin{equation}\label{eq:linbox}
+    \left\|\frac{1}{N}\sum_{n=1}^{N} w_n \prod_{a=0}^{L-1} g_a(S_a^n x)\right\|_{L^2(X)}^{2^L}
+    \le \frac{B_L}{N^L}\sum_{u\in(-N,N)^L}
+        \left|\int_X \Delta_{R_0}^{u_0}\cdots\Delta_{R_{L-1}}^{u_{L-1}} g_0(x)\,d\mu(x)\right|,
+  \end{equation}
+  where $B_L:=2^{2^L-L-1}$.
+  \item \textbf{Polynomial small-value count.} Let $Q\in\Z[x_1,\dots,x_t]$ ($t\ge 1$) be a nonzero polynomial of total degree $D_0\ge 1$, and let $N\ge 1$. Then:
+  \begin{equation}\label{eq:sz}
+    \#\bigl\{x\in(-N,N)^t\cap\Z^t : Q(x)=0\bigr\} \le D_0(2N)^{t-1},
+  \end{equation}
+  and for every real number $B\ge 1$,
+  \begin{equation}\label{eq:smallval}
+    \#\bigl\{x\in(-N,N)^t\cap\Z^t : |Q(x)|<B\bigr\} \le 3 D_0(2N)^{t-1} B.
+  \end{equation}
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+\emph{Part~\textup{(a)}.} Set $\widetilde F_n:=F_n\ind_I(n)$ for $n\in\Z$. Then $\sum_{n\in\Z}\widetilde F_n = N^{-1}\sum_{h=1}^N \sum_{n\in\Z}\widetilde F_{n+h}$, and $\sum_{h=1}^N \widetilde F_{n+h}$ is supported on $n\in[1-N,N-1]$ (at most $2N-1<2N$ integers). Applying Cauchy--Schwarz in $n$ gives
+\[
+  \left|\frac{1}{N}\sum_{n\in I} F_n(x)\right|^2
+  \le \frac{2N}{N^4}\sum_{n\in\Z}\sum_{h,h'=1}^{N}\widetilde F_{n+h}(x)\overline{\widetilde F_{n+h'}(x)}.
+\]
+Integrating over $x\in X$, the diagonal $h=h'$ contributes at most $2N\cdot N\cdot N/N^4 = 2/N$. For $h\ne h'$, setting $d=|h-h'|\in\{1,\dots,N-1\}$ and shifting $n\mapsto n-\min(h,h')$ gives $2(N-d)\le 2N$ pairs per $d$ (paired by complex conjugation), each with support $I\cap(I-d)=I_d$, yielding \eqref{eq:vdc}.
+
+\emph{Part~\textup{(b)}.} Induct on $L\ge 1$ (ordering $S_0$ last, i.e., eliminating $S_1,\dots,S_{L-1}$ first). For $L=1$, expanding $\|N^{-1}\sum_{n=1}^N w_n g_0(S_0^n x)\|_2^2$, setting $u_0=n'-n$, and using $S_0$-invariance and $|N^{-1}\sum_n (\Delta_{u_0}\tilde w)(n)|\le 1$ give \eqref{eq:linbox} with $B_1=1=2^{2^1-1-1}$. For $L\ge 2$, write $A_N(x):=\frac{1}{N}\sum_{n=1}^N w_n\prod_{a=0}^{L-1}g_a(S_a^n x)$, expand $\|A_N\|_2^2$, substitute $u=n'-n$ and $x\mapsto S_{L-1}^{-n}x$, and use $|\Delta_{S_{L-1}}^u g_{L-1}|\le 1$ and Cauchy--Schwarz over the $2N-1<2N$ terms $|u|<N$ and $x\in X$ to obtain
+\[
+  \|A_N\|_2^4 \le 4\cdot\frac{1}{2N}\sum_{|u|<N} I(u), \qquad
+  I(u) := \left\|\frac{1}{N}\sum_{n=1}^{N}(\Delta_u\tilde w)(n)\prod_{a=0}^{L-2}(\Delta_{S_a}^{u}g_a)\bigl((S_a S_{L-1}^{-1})^n x\bigr)\right\|_2^2.
+\]
+Raising to the power $2^{L-2}\ge 1$ and applying Jensen's inequality on the $(2N)$-point probability average (padding with a zero entry of weight $(2N)^{-1}$) give $\|A_N\|_2^{2^L}\le 2^{2^{L-1}-1}N^{-1}\sum_{|u|<N} I(u)^{2^{L-2}}$. Applying the $(L-1)$-transformation hypothesis to $(S_a S_{L-1}^{-1})_{a=0}^{L-2}$ (whose slot-$0$ directions are $S_0 S_{L-1}^{-1}=R_{L-1}$ and $(S_0 S_{L-1}^{-1})(S_a S_{L-1}^{-1})^{-1}=S_0 S_a^{-1}=R_a$ for $1\le a\le L-2$, acting on $\Delta_{S_0}^u g_0$) gives constant $2^{2^{L-1}-1}B_{L-1}=2^{2^L-L-1}=B_L$.
+
+\emph{Part~\textup{(c)}.} We induct on $t\ge 1$. For $t=1$, a nonzero polynomial $Q\in\Z[x_1]$ of degree $D_0\ge 1$ has at most $D_0$ roots in $\Z$, proving \eqref{eq:sz}; moreover, since $Q(x_1)\in\Z$, the inequality $|Q(x_1)|<B$ permits at most $2\lfloor B\rfloor+1\le 3B$ integer values $m$ (as $B\ge 1$), and $Q(x_1)=m$ has at most $D_0$ roots for each $m$, proving \eqref{eq:smallval}. For $t\ge 2$, write $Q(x_1,\dots,x_t)=\sum_{j=0}^{d_t} Q_j(x_1,\dots,x_{t-1}) x_t^j$ with $d_t=\deg_{x_t}(Q)\ge 0$ and $Q_{d_t}\not\equiv 0$. If $d_t=0$, applying the $(t-1)$-variable hypothesis and multiplying by $2N-1<2N$ yields both \eqref{eq:sz} and \eqref{eq:smallval}. If $d_t\ge 1$, then $\deg(Q_{d_t})\le D_0-d_t$; the tuples $(x_1,\dots,x_{t-1})\in(-N,N)^{t-1}$ with $Q_{d_t}=0$ number at most $(D_0-d_t)(2N)^{t-2}$ by \eqref{eq:sz} (contributing at most $(D_0-d_t)(2N)^{t-1}$ tuples in $(-N,N)^t$). For each of the remaining $\le (2N)^{t-1}$ tuples with $Q_{d_t}\ne 0$, the univariate polynomial $x_t\mapsto Q(x_1,\dots,x_t)$ has degree $d_t\ge 1$, yielding at most $d_t$ roots (proving \eqref{eq:sz}: $(D_0-d_t+d_t)(2N)^{t-1}=D_0(2N)^{t-1}$) and at most $3d_t B$ values with $|Q|<B$, hence total count at most
+\[
+  (D_0-d_t)(2N)^{t-1}+3d_t B(2N)^{t-1}\le 3D_0(2N)^{t-1}B
+\]
+since $1\le 3B$, proving \eqref{eq:smallval}.
+\end{proof}
+
+We now prove the core symbolic PET-induction proposition, from which all four parts of Theorem~\ref{thm:pet} follow directly.
+
+\begin{proposition}[Symbolic finite-scale PET peeling and degree-preservation]\label{prop:sympet}
+Let $r\ge 1$ and $p\ge 0$, with formal indeterminates $y=(y_1,\dots,y_p)$. Let $\mathcal{A}=\mathcal{A}_l\sqcup\mathcal{A}_{\ne l}$ be a finite index set with $\mathcal{A}_l\ne\emptyset$, and let $\mathcal{Q}=(Q_a(n;y))_{a\in\mathcal{A}}$ be a family of polynomials in $\Z^r[n,y_1,\dots,y_p]$ with signs $\sigma_a\in\{0,1\}$ satisfying:
+\begin{enumerate}[label=\textup{(I\arabic*)},leftmargin=2.4em]
+  \item $\deg_n(Q_a)\ge 1$ for every $a\in\mathcal{A}_l$;
+  \item $\deg_n(Q_a-Q_b)\ge 1$ for every $a\in\mathcal{A}_l$ and $b\in\mathcal{A}_{\ne l}$;
+  \item $Q_a-Q_{a'}\not\equiv 0$ in $\Z^r[n,y]$ for all distinct $a,a'\in\mathcal{A}_l$.
+\end{enumerate}
+Then there exist integers $M\ge 0$ and $L\ge 1$, a nonempty finite set $S^*$ with signs $\tau_\eta\in\{0,1\}$ ($\eta\in S^*$), nonzero polynomials $R_0,\dots,R_{L-1}\in\Z^r[y,h_1,\dots,h_M]$ and $c_\eta\in\Z^r[y,h_1,\dots,h_M]$ ($\eta\in S^*$) with $c_\eta-c_{\eta'}\not\equiv 0$ for all distinct $\eta,\eta'\in S^*$, and a constant $C_{\mathcal{Q}}>0$ such that for every $\Z^r$-action $(X,\B,\mu,T)$, every $N\ge 1$, every $y\in\Z^p$, every subinterval $I\subseteq[1,N]$, every $1$-bounded $f_l\in L^\infty(X)$, and any $1$-bounded $(g_b)_{b\in\mathcal{A}_{\ne l}}\subset L^\infty(X)$, putting $G_{l,y,h}(x):=\prod_{\eta\in S^*}\conj^{\tau_\eta}f_l(T^{c_\eta(y,h)}x)$,
+\begin{equation}\label{eq:sympet}
+\begin{aligned}
+  &\left\|\frac{1}{N}\sum_{n\in I}\Bigl(\prod_{a\in\mathcal{A}_l}\conj^{\sigma_a}f_l(T^{Q_a(n;y)}x)\Bigr)\Bigl(\prod_{b\in\mathcal{A}_{\ne l}}\conj^{\sigma_b}g_b(T^{Q_b(n;y)}x)\Bigr)\right\|_{L^2(X)}^{2^{M+L}} \\
+  &\qquad\le \frac{C_{\mathcal{Q}}}{N}
+    + \frac{C_{\mathcal{Q}}}{N^{M+L}}\sum_{\substack{h\in\{1,\dots,N-1\}^M\\u\in(-N,N)^L}}
+      \left|\int_X \Delta_{T^{R_0(y,h)}}^{u_0}\cdots\Delta_{T^{R_{L-1}(y,h)}}^{u_{L-1}}G_{l,y,h}\,d\mu\right|.
+\end{aligned}
+\end{equation}
+Moreover, if $\phi:\Z^r\to\Z$ is any homomorphism satisfying the \emph{degree-preservation invariant} on $\mathcal{Q}$:
+\begin{enumerate}[label=\textup{(P\arabic*)},leftmargin=2.4em]
+  \item $\deg_n(\phi\circ Q_a)=\deg_n(Q_a)\ge 1$ for every $a\in\mathcal{A}_l$;
+  \item $\deg_n(\phi\circ(Q_a-Q_b))=\deg_n(Q_a-Q_b)\ge 1$ for every $a\in\mathcal{A}_l$ and $b\in\mathcal{A}_{\ne l}$;
+  \item $\deg_n(\phi\circ(Q_a-Q_{a'}))=\deg_n(Q_a-Q_{a'})$ and $\phi\circ(Q_a-Q_{a'})\not\equiv 0$ in $\Z[n,y]$ for all distinct $a,a'\in\mathcal{A}_l$,
+\end{enumerate}
+then $\phi\circ R_j\not\equiv 0$ in $\Z[y,h]$ for every $0\le j\le L-1$, and $\phi\circ(c_\eta-c_{\eta'})\not\equiv 0$ in $\Z[y,h]$ for all distinct $\eta,\eta'\in S^*$. Furthermore, given any partition $y=(y^{(0)},y^{(1)})$ of the parameter tuple $y$, if every distinct pair $a,a'\in\mathcal{A}_l$ satisfies either $\deg_n(Q_a-Q_{a'})\ge 1$ or $\deg_{y^{(1)}}(\phi\circ(Q_a-Q_{a'}))\ge 1$ (in particular, taking $y^{(1)}=\emptyset$, if $\deg_n(Q_a-Q_{a'})\ge 1$ for all distinct $a,a'\in\mathcal{A}_l$, which is vacuous when $|\mathcal{A}_l|=1$), then $\deg_{(y^{(1)},h)}(\phi\circ(c_\eta-c_{\eta'}))\ge 1$ for all distinct $\eta,\eta'\in S^*$ (and in particular $|S^*|=1$ whenever $y^{(1)}=\emptyset$ and $M=0$).
+\end{proposition}
+
+\begin{proof}
+First drop from $\mathcal{A}_{\ne l}$ any index $b$ with $\deg_n(Q_b)=0$: for every $y\in\Z^p$, $g_b(T^{Q_b(n;y)}x)$ is independent of $n$ and $1$-bounded, so it factors outside the $n$-sum without increasing the $L^2(X)$-norm (and dropping elements of $\mathcal{A}_{\ne l}$ preserves \textup{(I1)}--\textup{(I3)}, \textup{(P1)}--\textup{(P3)}, and the nonconstancy condition on $\mathcal{A}_l$).
+
+For any finite family $\mathcal{R}$ of nonconstant polynomials in $\Z^r[n,y]$, define its \emph{PET weight vector} $W(\mathcal{R})=(w_1,w_2,\dots,w_D)\in\Z_{\ge 0}^D$ (where $D=\max_{Q\in\mathcal{Q}}\deg_n(Q)$), with $w_d$ equal to the number of distinct leading vectors $\lead_n(Q)\in\Z^r[y]\setminus\{0\}$ among all $Q\in\mathcal{R}$ of degree $\deg_n(Q)=d$. Order $\Z_{\ge 0}^D$ reverse-lexicographically: $(w'_1,\dots,w'_D)<(w_1,\dots,w_D)$ if at the largest $d$ with $w'_d\ne w_d$ we have $w'_d<w_d$. This well-orders $\Z_{\ge 0}^D$, and hence well-orders pairs $(W(\mathcal{Q}_{\ne l}),W(\mathcal{Q}_l))$ lexicographically. We prove the proposition by induction on $(W(\mathcal{Q}_{\ne l}),W(\mathcal{Q}_l))$, treating the linear base case $\max_{a\in\mathcal{A}}\deg_n(Q_a)=1$ first.
+
+\emph{Base case: $\max_{a\in\mathcal{A}}\deg_n(Q_a)=1$.} Here every $Q_a(n;y)=w_a(y)n+c_a(y)$ with $w_a,c_a\in\Z^r[y]$ and $w_a\not\equiv 0$. Pick any $a_0\in\mathcal{A}_l$ and set $w_0(y):=w_{a_0}(y)$. By \textup{(I2)}, no $b\in\mathcal{A}_{\ne l}$ has $w_b\equiv w_0$ (otherwise $Q_{a_0}-Q_b$ would be constant in $n$). Partition $\mathcal{A}$ by distinct linear slopes $w_0(y),w_1(y),\dots,w_{L-1}(y)\in\Z^r[y]\setminus\{0\}$ ($L\ge 1$). The slope-$w_0$ block $S^*:=\{a\in\mathcal{A}_l : w_a\equiv w_0\}$ is nonempty ($a_0\in S^*$), consists solely of target indices, and for any distinct $\eta,\eta'\in S^*$ has $Q_\eta-Q_{\eta'}=c_\eta-c_{\eta'}$ (so $\deg_n(Q_\eta-Q_{\eta'})=0$), which is nonzero by \textup{(I3)}, satisfies $\phi\circ(c_\eta-c_{\eta'})\not\equiv 0$ by \textup{(P3)}, and under the additional nonconstancy hypothesis on $y=(y^{(0)},y^{(1)})$ must satisfy $\deg_{y^{(1)}}(\phi\circ(c_\eta-c_{\eta'}))\ge 1$ (forcing $|S^*|=1$ if $y^{(1)}=\emptyset$). For each $0\le j\le L-1$, grouping all terms of slope $w_j(y)$ yields a $1$-bounded function $G_{j,y}(x)$ (with $G_{0,y}=G_{l,y}$) evaluated at $S_j^n x$ where $S_j:=T^{w_j(y)}$, and writing $\frac{1}{N}\sum_{n\in I}=\frac{1}{N}\sum_{n=1}^N \ind_I(n)\cdots$ allows us to invoke Lemma~\ref{lem:polycount}\textup{(b)} with $M=0$ and $C_{\mathcal{Q}}=B_L$. The resulting directions are $R_0=w_0$ and $R_j=w_0-w_j$ ($1\le j\le L-1$). By \textup{(I1)}--\textup{(I3)} each $R_j\not\equiv 0$; under \textup{(P1)}--\textup{(P3)}, $\phi\circ R_0=\lead_n(\phi\circ Q_{a_0})\not\equiv 0$, and for $j\ge 1$, picking any $b\in\mathcal{A}$ of slope $w_j$ gives $\deg_n(Q_{a_0}-Q_b)=1$, so $\phi\circ R_j=\lead_n(\phi\circ(Q_{a_0}-Q_b))\not\equiv 0$ by \textup{(P2)} (if $b\in\mathcal{A}_{\ne l}$) or \textup{(P3)} (if $b\in\mathcal{A}_l$). This proves the base case.
+
+\emph{Inductive step: $\max_{a\in\mathcal{A}}\deg_n(Q_a)\ge 2$.} Choose $a_*\in\mathcal{A}$ and $Q_*:=Q_{a_*}$ by the following rule:
+\begin{itemize}[leftmargin=2em]
+  \item \emph{Case 1 ($\mathcal{A}_{\ne l}\ne\emptyset$):} choose $a_*\in\mathcal{A}_{\ne l}$ minimizing $d_*:=\deg_n(Q_{a_*})\ge 1$ among $\mathcal{A}_{\ne l}$.
+  \item \emph{Case 2 ($\mathcal{A}_{\ne l}=\emptyset$):} choose $a_*\in\mathcal{A}_l$ minimizing $d_*:=\deg_n(Q_{a_*})\ge 1$ among $\mathcal{A}_l$.
+\end{itemize}
+Introduce a fresh indeterminate $h$ (appended to $y$ as $y'=(y,h)$). For any $y\in\Z^p$, apply Lemma~\ref{lem:polycount}\textup{(a)} to $F_n(x):=\bigl(\prod_{a\in\mathcal{A}_l}\conj^{\sigma_a}f_l(T^{Q_a(n;y)}x)\bigr)\bigl(\prod_{b\in\mathcal{A}_{\ne l}}\conj^{\sigma_b}g_b(T^{Q_b(n;y)}x)\bigr)$. Inside each $h$-term ($1\le h\le N-1$), change variables $x\mapsto T^{-Q_*(n;y)}x$, yielding the doubled polynomial family
+\begin{align*}
+  Q_{a,0}(n;y,h) &:= Q_a(n;y)-Q_*(n;y) \qquad (\text{sign }\sigma_a+1\bmod 2), \\
+  Q_{a,1}(n;y,h) &:= Q_a(n+h;y)-Q_*(n;y) \qquad (\text{sign }\sigma_a)
+\end{align*}
+for $a\in\mathcal{A}$. Drop all pairs $(a,\alpha)\in\mathcal{A}\times\{0,1\}$ whose polynomial $Q_{a,\alpha}$ has $\deg_n(Q_{a,\alpha})=0$ (for every integer $(y,h)$, the product of all dropped factors is independent of $n$ and $1$-bounded, so Cauchy--Schwarz in $x$ bounds the inner integral by the $L^2(X)$-norm of the remaining average over $I_h\subseteq[1,N]$!). Let $\mathcal{A}'=\mathcal{A}'_l\sqcup\mathcal{A}'_{\ne l}$ be the surviving pairs with $\deg_n(Q_{a,\alpha})\ge 1$. Squaring \eqref{eq:vdc} and applying Cauchy--Schwarz over $1\le h\le N-1$ give
+\begin{equation}\label{eq:petstep}
+  \left\|\frac{1}{N}\sum_{n\in I} F_n\right\|_{L^2(X)}^4
+  \le \frac{8}{N^2} + \frac{32}{N}\sum_{h=1}^{N-1}
+      \left\|\frac{1}{N}\sum_{n\in I_h} F'_{n;y,h}\right\|_{L^2(X)}^2,
+\end{equation}
+where $F'_{n;y,h}$ is the product over $\mathcal{A}'$.
+
+We verify three properties of the new family $\mathcal{Q}'=(Q_{a,\alpha})_{(a,\alpha)\in\mathcal{A}'}$:
+\begin{enumerate}[label=\textup{(\arabic*)},leftmargin=2em]
+  \item \emph{$\mathcal{A}'_l\ne\emptyset$ and $(W(\mathcal{Q}'_{\ne l}),W(\mathcal{Q}'_l))<(W(\mathcal{Q}_{\ne l}),W(\mathcal{Q}_l))$.} In Case~1, $a_*\in\mathcal{A}_{\ne l}$ so by \textup{(I2)} every $a\in\mathcal{A}_l$ satisfies $\deg_n(Q_{a,0})=\deg_n(Q_a-Q_*)\ge 1$, whence $\mathcal{A}'_l\ne\emptyset$. For $b\in\mathcal{A}_{\ne l}$, if $\deg_n(Q_b)>d_*$ then both $Q_{b,0}$ and $Q_{b,1}$ retain degree $\deg_n(Q_b)$ and leading vector $\lead_n(Q_b)$; if $\deg_n(Q_b)=d_*$ and $\lead_n(Q_b)\ne\lead_n(Q_*)$ then both retain degree $d_*$ and leading vector $\lead_n(Q_b)-\lead_n(Q_*)$; and if $\deg_n(Q_b)=d_*$ with $\lead_n(Q_b)=\lead_n(Q_*)$ (including $b=a_*$), both $Q_{b,0}$ and $Q_{b,1}$ have degree $<d_*$. Hence $W(\mathcal{Q}'_{\ne l})$ has the same entries above $d_*$ and drops by $1$ at $d_*$, so $W(\mathcal{Q}'_{\ne l})<W(\mathcal{Q}_{\ne l})$. In Case~2, $\mathcal{A}'_{\ne l}=\emptyset$; the exact same leading-vector count gives $W(\mathcal{Q}'_l)<W(\mathcal{Q}_l)$; and since $D_{\max}:=\max_{a\in\mathcal{A}_l}\deg_n(Q_a)\ge 2$, choosing $a_{\max}\in\mathcal{A}_l$ of degree $D_{\max}$ gives either $\deg_n(Q_{a_{\max},0})=D_{\max}\ge 2$ (if $d_*<D_{\max}$) or $\deg_n(Q_{a_*,1})=d_*-1\ge 1$ (if $d_*=D_{\max}\ge 2$), so $\mathcal{A}'_l\ne\emptyset$.
+  \item \emph{Preservation of \textup{(P1)}--\textup{(P3)} (and simultaneously \textup{(I1)}--\textup{(I3)}).} Assume $\phi:\Z^r\to\Z$ satisfies \textup{(P1)}--\textup{(P3)} on $\mathcal{Q}$. (To verify \textup{(I1)}--\textup{(I3)} alone without a given $\phi$, note that \textup{(I1)}--\textup{(I3)} imply the existence of a homomorphism $\phi:\Z^r\to\Z$ satisfying \textup{(P1)}--\textup{(P3)} on $\mathcal{Q}$, simply by avoiding the finitely many proper hyperplanes in $\Z^r$ orthogonal to one nonzero coefficient of each nonzero polynomial among $\lead_n(Q_a)$, $\lead_n(Q_a-Q_b)$, and $Q_a-Q_{a'}$; hence preserving \textup{(P1)}--\textup{(P3)} automatically implies \textup{(I1)}--\textup{(I3)}!)
+  \begin{itemize}[leftmargin=1.5em]
+    \item \emph{Check \textup{(P1)}:} Let $(a,\alpha)\in\mathcal{A}'_l$ (so $a\in\mathcal{A}_l$ and $\deg_n(Q_{a,\alpha})\ge 1$). If $\alpha=0$, then $Q_{a,0}=Q_a-Q_*$; since $Q_{a,0}$ survived, $a\ne a_*$, and \textup{(P2)} (Case~1) or \textup{(P3)} (Case~2) gives $\deg_n(\phi\circ Q_{a,0})=\deg_n(Q_{a,0})\ge 1$. If $\alpha=1$, write $Q_{a,1}(n)=Q_a(n+h)-Q_*(n)=(Q_a(n)-Q_*(n))+(Q_a(n+h)-Q_a(n))$. Let $d:=\deg_n(Q_a)\ge 1$ and $c_d:=\lead_n(Q_a)$. Notice $\deg_n(Q_a(n+h)-Q_a(n))=d-1$, with coefficient $d h c_d$ of $n^{d-1}$ when $d\ge 2$. If $\deg_n(Q_a-Q_*)>d-1$, then $\lead_n(Q_{a,1})=\lead_n(Q_a-Q_*)$, preserved under $\phi$ by \textup{(P2)}/\textup{(P3)}. If $\deg_n(Q_a-Q_*)\le d-1$, then $\deg_n(Q_*)=d$ and $\lead_n(Q_*)=c_d$; since $\deg_n(Q_{a,1})\ge 1$, we must have $d\ge 2$, and the coefficient of $n^{d-1}$ in $Q_{a,1}$ is $d h c_d + (c_{d-1}^{(a)}-c_{d-1}^{(*)})$. Because $a\in\mathcal{A}_l$, \textup{(P1)} gives $\phi(c_d)\not\equiv 0$ in $\Z[y]$, and because $h$ is a fresh indeterminate, $\phi(d h c_d + c_{d-1}^{(a)}-c_{d-1}^{(*)})\not\equiv 0$ in $\Z[y,h]$, giving $\deg_n(\phi\circ Q_{a,1})=d-1=\deg_n(Q_{a,1})\ge 1$.
+    \item \emph{Check \textup{(P2)}:} Let $(a,\alpha)\in\mathcal{A}'_l$ and $(b,\beta)\in\mathcal{A}'_{\ne l}$. Then $Q_{a,\alpha}(n)-Q_{b,\beta}(n)=Q_a(n+\alpha h)-Q_b(n+\beta h)$ (note $Q_*$ cancels). If $\alpha=\beta$, this is $(Q_a-Q_b)(n+\alpha h)$, which has the same degree and leading vector in $n$ as $Q_a-Q_b$, so \textup{(P2)} holds. If $\alpha\ne\beta$, shifting $n\mapsto n-\beta h$ replaces it by $Q_a(n+\varepsilon h)-Q_b(n)=(Q_a(n)-Q_b(n))+(Q_a(n+\varepsilon h)-Q_a(n))$ with $\varepsilon=\alpha-\beta\in\{\pm 1\}$. If $\deg_n(Q_a-Q_b)>\deg_n(Q_a)-1$, the leading vector is $\lead_n(Q_a-Q_b)$, preserved by \textup{(P2)}. Otherwise $\deg_n(Q_a)=\deg_n(Q_b)=d$ and $\lead_n(Q_a)=\lead_n(Q_b)=c_d$; by \textup{(P2)} on $\mathcal{Q}$, $\deg_n(Q_a-Q_b)\ge 1$, so $d\ge 2$, and the $n^{d-1}$-coefficient is $\varepsilon d h c_d+(c_{d-1}^{(a)}-c_{d-1}^{(b)})$, whose $\phi$-image is nonzero in $\Z[y,h]$ since $\phi(c_d)\not\equiv 0$ and $h$ is fresh. Thus $\deg_n(\phi\circ(Q_{a,\alpha}-Q_{b,\beta}))=d-1=\deg_n(Q_{a,\alpha}-Q_{b,\beta})\ge 1$.
+    \item \emph{Check \textup{(P3)}:} Let $(a,\alpha)\ne(a',\beta)$ in $\mathcal{A}'_l$. Again $Q_{a,\alpha}-Q_{a',\beta}=Q_a(n+\alpha h)-Q_{a'}(n+\beta h)$. If $\alpha=\beta$, then $a\ne a'$, and $(Q_a-Q_{a'})(n+\alpha h)$ inherits \textup{(P3)} directly. If $\alpha\ne\beta$, shift $n\mapsto n-\beta h$ to get $Q_a(n+\varepsilon h)-Q_{a'}(n)$ ($\varepsilon\in\{\pm 1\}$). If $\deg_n(Q_a-Q_{a'})>\deg_n(Q_a)-1$, the leading vector is $\lead_n(Q_a-Q_{a'})$ of degree $\ge 1$, preserved by \textup{(P3)}. Otherwise $\deg_n(Q_a)=\deg_n(Q_{a'})=d\ge 1$ and $\lead_n(Q_a)=\lead_n(Q_{a'})=c_d$ with $\phi(c_d)\not\equiv 0$ by \textup{(P1)}. When $d\ge 2$, the $n^{d-1}$-coefficient is $\varepsilon d h c_d+(c_{d-1}^{(a)}-c_{d-1}^{(a')})$, whose $\phi$-image is nonzero in $\Z[y,h]$ since $h$ is fresh, giving $\deg_n(\phi\circ(Q_{a,\alpha}-Q_{a',\beta}))=d-1=\deg_n(Q_{a,\alpha}-Q_{a',\beta})\ge 1$. When $d=1$, $Q_a(n+\varepsilon h)-Q_{a'}(n)=\varepsilon h c_1+(c_0^{(a)}-c_0^{(a')})$ has $\deg_n=0$ and its $\phi$-image is $\varepsilon h\phi(c_1)+\phi(c_0^{(a)}-c_0^{(a')})\not\equiv 0$ in $\Z[y,h]$ because $\phi(c_1)\not\equiv 0$ and $h$ is fresh!
+    \item \emph{Check nonconstancy with $y'^{(0)}:=y^{(0)}$ and $y'^{(1)}:=(y^{(1)},h)$:} Suppose every distinct pair $a,a'\in\mathcal{A}_l$ satisfies either $\deg_n(Q_a-Q_{a'})\ge 1$ or $\deg_{y^{(1)}}(\phi\circ(Q_a-Q_{a'}))\ge 1$. For any distinct $(a,\alpha)\ne(a',\beta)$ in $\mathcal{A}'_l$, if $\alpha=\beta$ then $Q_{a,\alpha}-Q_{a',\alpha}=(Q_a-Q_{a'})(n+\alpha h)$ preserves $\deg_n\ge 1$, and when $\deg_n=0$ it equals $Q_a-Q_{a'}$, preserving $\deg_{y'^{(1)}}(\phi\circ(\cdot))\ge\deg_{y^{(1)}}(\phi\circ(\cdot))\ge 1$; if $\alpha\ne\beta$, the analysis in \textup{(P3)} above shows either $\deg_n(Q_{a,\alpha}-Q_{a',\beta})\ge 1$, or $d=1$ with $\phi\circ(Q_{a,\alpha}-Q_{a',\beta})=\varepsilon h\phi(c_1)+\phi(c_0^{(a)}-c_0^{(a')})$, which has degree $1$ in the fresh active variable $h$, so $\deg_{y'^{(1)}}(\phi\circ(Q_{a,\alpha}-Q_{a',\beta}))\ge 1$.
+  \end{itemize}
+  \item \emph{Closing the induction.} By the induction hypothesis applied to $\mathcal{Q}'$ with parameters $y'=(y'^{(0)},y'^{(1)})=(y,h)$, there exist $M'\ge 0$, $L\ge 1$, $S^*$, $R_0,\dots,R_{L-1},c_\eta\in\Z^r[y,h,h_2,\dots,h_{M'+1}]$, and $C_{\mathcal{Q}'}>0$ satisfying \eqref{eq:sympet} for $F'_{n;y,h}$ with exponent $2^{M'+L}$ (and $\deg_{(y^{(1)},h,h_2,\dots,h_{M'+1})}(\phi\circ(c_\eta-c_{\eta'}))\ge 1$ for distinct $\eta,\eta'\in S^*$ under the nonconstancy hypothesis). Raising \eqref{eq:petstep} to the power $2^{M'+L-1}\ge 1$ (using $(a+b)^K\le 2^{K-1}(a^K+b^K)$ and Jensen's inequality on the $N$-point average $N^{-1}\sum_{h=1}^{N-1}$ padded with one zero) and substituting the induction bound for $F'_{n;y,h}$ yield \eqref{eq:sympet} with $M:=M'+1$ and exponent $2^{M'+L+1}=2^{M+L}$ (noting that $N^{-2\cdot 2^{M'+L-1}}\le N^{-1}$ and $N^{-1}$ combine into $C_{\mathcal{Q}}/N$).
+\end{enumerate}
+This completes the induction and the proof.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:pet}]
+\emph{Part~\textup{(a)} and \textup{(c)} for \textup{(a)}.} Apply Proposition~\ref{prop:sympet} with $p=0$, $\mathcal{A}_l=\{l\}$, $\mathcal{A}_{\ne l}=\{1,\dots,k\}\setminus\{l\}$, $Q_m=P_m$, $\sigma_m=0$. Non-constancy of $P_l$ and $P_l-P_m$ ($m\ne l$) gives \textup{(I1)}--\textup{(I3)}, and \eqref{eq:polytrans} gives \textup{(P1)}--\textup{(P3)} (since $|\mathcal{A}_l|=1$, both \textup{(P3)} and the $y^{(1)}=\emptyset$ nonconstancy hypothesis are vacuous). Hence $\deg_h(\phi\circ(c_\eta-c_{\eta'}))\ge 1$ for every $\phi$ satisfying \eqref{eq:polytrans} (at least one such $\phi$ exists by avoiding $\lead(P_l)^\perp\cup\bigcup_{m\ne l}\lead(P_l-P_m)^\perp$), so $\deg_h(c_\eta-c_{\eta'})\ge 1$ as well.
+
+\emph{Part~\textup{(b)} and \textup{(c)} for \textup{(b)}.} Fix $s\ge 1$ and $N\ge 1$. Expanding \eqref{eq:gowersdef} for $\tilde g_x(n)=g_x(n)\ind_{[1,N]}(n)$ gives
+\[
+  \E_X\!\left[\|\tilde g_x\|_{U^{s+1}([1,N])}^{2^{s+1}}\right]
+  = \frac{1}{N^{s+1}}\sum_{v\in(-N,N)^{s+1}}
+    \int_X \frac{1}{N}\sum_{n\in I(N,v)}\prod_{\epsilon\in\{0,1\}^{s+1}}\prod_{m=1}^{k}
+    \conj^{|\epsilon|}f_m\bigl(T^{P_m(n+\epsilon\cdot v)}x\bigr)\,d\mu(x),
+\]
+where $I(N,v):=\{n\in\Z : 1\le n+\epsilon\cdot v\le N\text{ for all }\epsilon\in\{0,1\}^{s+1}\}\subseteq[1,N]$ is a subinterval of $[1,N]$ (possibly empty). Applying Cauchy--Schwarz in $x$ to the inner integral and Jensen's inequality with exponent $2^{M_s+L_s}$ to the $(2N)^{s+1}$-point average $(2N)^{-(s+1)}\sum_{v\in(-N,N)^{s+1}}$ (introducing factor $2^{(s+1)2^{M_s+L_s}}$) reduces \eqref{eq:petUk} to applying Proposition~\ref{prop:sympet} with $p=s+1$, parameters $y=v=(v_1,\dots,v_{s+1})$, $\mathcal{A}_l=\{(l,\epsilon):\epsilon\in\{0,1\}^{s+1}\}$, $\mathcal{A}_{\ne l}=\{(m,\epsilon):m\ne l,\ \epsilon\in\{0,1\}^{s+1}\}$, $Q_{m,\epsilon}(n;v)=P_m(n+\epsilon\cdot v)$, and $\sigma_{m,\epsilon}=|\epsilon|\bmod 2$.
+
+We verify \textup{(P1)}--\textup{(P3)} on $\mathcal{Q}^{(v)}$ for any $\phi:\Z^r\to\Z$ satisfying \eqref{eq:polytrans} (which also verifies \textup{(I1)}--\textup{(I3)} by picking any $\phi$ avoiding the $k$ orthogonal hyperplanes $\lead(P_l)^\perp$ and $\lead(P_l-P_m)^\perp$):
+\begin{itemize}[leftmargin=2em]
+  \item \emph{\textup{(P1)}:} Every $P_l(n+\epsilon\cdot v)$ has the same degree $d_l:=\deg(P_l)\ge 1$ and leading vector $c_{d_l}:=\lead(P_l)$ as $P_l$, so $\phi(c_{d_l})\ne 0$.
+  \item \emph{\textup{(P2)}:} For $m\ne l$ and $\epsilon,\epsilon'\in\{0,1\}^{s+1}$, shifting $n\mapsto n-\epsilon'\cdot v$ writes $P_l(n+\epsilon\cdot v)-P_m(n+\epsilon'\cdot v)=(P_l-P_m)(n)+\bigl(P_l(n+(\epsilon-\epsilon')\cdot v)-P_l(n)\bigr)$. If $\deg(P_l-P_m)>d_l-1$, its leading vector in $n$ is $\lead(P_l-P_m)$, with $\phi\ne 0$. Otherwise $\deg(P_l)=\deg(P_m)=d_l$ and $\lead(P_l)=\lead(P_m)=c_{d_l}$; since $P_l-P_m$ is nonconstant, $d_l\ge 2$. If $\epsilon=\epsilon'$ the difference is $P_l-P_m$, satisfying \eqref{eq:polytrans}; if $\epsilon\ne\epsilon'$, the $n^{d_l-1}$-coefficient is $d_l((\epsilon-\epsilon')\cdot v)c_{d_l}+(c_{d_l-1}^{(l)}-c_{d_l-1}^{(m)})$, whose $\phi$-image is a nonconstant linear polynomial in $v$ since $\epsilon\ne\epsilon'$ and $\phi(c_{d_l})\ne 0$, giving $\deg_n(\phi\circ(\cdot))=d_l-1=\deg_n(\cdot)\ge 1$.
+  \item \emph{\textup{(P3)} and nonconstancy ($y^{(1)}=v$):} For distinct $\epsilon,\epsilon'\in\{0,1\}^{s+1}$, $P_l(n+\epsilon\cdot v)-P_l(n+\epsilon'\cdot v)$ has degree $d_l-1$ in $n$ and leading term $d_l((\epsilon-\epsilon')\cdot v)c_{d_l}n^{d_l-1}$ (for $d_l\ge 2$) or constant-in-$n$ term $((\epsilon-\epsilon')\cdot v)c_1$ (for $d_l=1$). Since $\epsilon\ne\epsilon'$ and $\phi(c_{d_l})\ne 0$, its $\phi$-image is nonzero in $\Z[v]$ and preserves $\deg_n$, and when $d_l=1$ it has degree $1$ in $v$.
+\end{itemize}
+Thus Proposition~\ref{prop:sympet} (with $y^{(1)}=v$) yields \eqref{eq:petUk}, \textup{(c)}, and $\deg_{v,h}(c_\eta-c_{\eta'})\ge 1$.
+
+\emph{Part~\textup{(d)}.} On the product probability space $(\widetilde X,\widetilde\B,\widetilde\mu)=(X\times U(d_0)^{\Z^r},\B\otimes\B(U(d_0))^{\otimes\Z^r},\mu\times m_{U(d_0)}^{\otimes\Z^r})$ (well-defined because $\Z^r$ is countable and $U(d_0)$ is compact metrizable), the transformations $\widetilde T^w(x,\omega)=(T^w x,(\omega_{z+w})_{z\in\Z^r})$ ($w\in\Z^r$) and $\widetilde S_R(x,\omega)=(T^v x,(A(T^z x)\omega_z)_{z\in\Z^r})$ are bimeasurable, invertible (with $\widetilde S_R^{-1}(x,\omega)=(T^{-v}x,(A(T^{z-v}x)^{-1}\omega_z)_{z\in\Z^r})$), preserve $\widetilde\mu$ by left-invariance of Haar measure $m_{U(d_0)}$, and commute:
+\[
+  \bigl(\widetilde S_R\widetilde T^w(x,\omega)\bigr)_z = A(T^{z+w}x)\omega_{z+w} = \bigl(\widetilde T^w\widetilde S_R(x,\omega)\bigr)_z.
+\]
+Hence $(\widetilde T,\widetilde S_R)$ defines a measure-preserving $\Z^{r+1}$-action on $\widetilde X$. By induction on $m\in\Z$ using \eqref{eq:cocycle}, $(\widetilde S_R^m(x,\omega))_0=A_m(x)\omega_0$ for all $m\in\Z$. Therefore, with $\widetilde P_i(n):=(P_j(n),q(n))\in\Z^{r+1}[n]$ and $\widetilde P_m(n):=(P_m(n),0)\in\Z^{r+1}[n]$ ($m\ne i$), we have $(\widetilde S_R^{q(n)}\widetilde T^{P_j(n)}(x,\omega))_0=A_{q(n)}(T^{P_j(n)}x)\omega_{P_j(n)}$ and $(\widetilde T^{P_j(n)}(x,\omega))_0=\omega_{P_j(n)}$. By unitarity of $\omega_{P_j(n)}$,
+\begin{equation}\label{eq:haarsplit}
+  g_x^{(A)}(n) = \sum_{c=1}^{d_0} \prod_{m=1}^{k}\widetilde F_{m,c}\bigl(\widetilde T^{\widetilde P_m(n)}(x,\omega)\bigr)
+  \qquad\text{for all }(x,\omega)\in\widetilde X,\ n\in\Z,
+\end{equation}
+where $\widetilde F_{i,c}(x,\omega):=f_i(x)[\omega_0]_{ac}$, $\widetilde F_{j,c}(x,\omega):=f_j(x)\overline{[\omega_0]_{bc}}$, and $\widetilde F_{m,c}(x,\omega):=f_m(x)$ for $m\notin\{i,j\}$ (in particular $\widetilde F_{l,c}(x,\omega)=f_l(x)$ depends only on $x$, and $|\widetilde F_{m,c}|\le 1$). Let $\rho:\Z^{r+1}\to\Z^r$ be $\rho(w,m):=w+mv$, so $\rho\circ\widetilde P_m=P_m$ for all $m$ (including $\rho(\widetilde P_i)=P_j+qv=P_i$) and $\widetilde\phi=\phi\circ\rho$. For every $m\ne l,i$, $\widetilde P_l-\widetilde P_m=(P_l-P_m,0)$ trivially preserves degree under $\widetilde\phi$; for $m=i$, $\widetilde P_l-\widetilde P_i=(P_l-P_j,-q)$ has $\deg(\widetilde P_l-\widetilde P_i)=\max\{\deg(P_l-P_j),\deg(q)\}=\deg(P_l-P_i)$ because $\deg(P_l-P_i)\ge\deg(q)$ implies $\deg(P_l-P_j)=\deg((P_l-P_i)+qv)\le\deg(P_l-P_i)$ and conversely $\deg(P_l-P_i)\le\max\{\deg(P_l-P_j),\deg(q)\}$. Hence
+\[
+  \deg\bigl(\widetilde\phi\circ(\widetilde P_l-\widetilde P_i)\bigr)
+  = \deg\bigl(\phi\circ(P_l-P_i)\bigr)
+  = \deg(P_l-P_i)
+  = \deg(\widetilde P_l-\widetilde P_i),
+\]
+so $\widetilde\phi$ is polynomially $l$-transverse for $\widetilde\PP$ (and in particular $\widetilde P_l$ and $\widetilde P_l-\widetilde P_m$ are nonconstant for all $m\ne l$). Applying parts~\textup{(a)}--\textup{(c)} to $\widetilde\PP\in(\Z^{r+1}[n])^k$ yields the lifted PET parameters $(\widetilde M,\widetilde L,\widetilde S^*,\widetilde R_a,\widetilde c_\eta,C_{\widetilde\PP})$ and $(\widetilde M_s,\widetilde L_s,\widetilde S^*_s,\widetilde R_{a,s},\widetilde c_{\eta,s},C_{\widetilde\PP,s})$. Applying the $L^2(\widetilde\mu)$ triangle inequality to \eqref{eq:haarsplit} in \eqref{eq:petL2} (incurring $d_0^{2^{\widetilde M+\widetilde L}}$) and the $U^{s+1}([1,N])$ triangle inequality together with H\"older's inequality $(\sum_{c=1}^{d_0} u_c)^{2^{s+1}}\le d_0^{2^{s+1}-1}\sum_{c=1}^{d_0}u_c^{2^{s+1}}$ in \eqref{eq:petUk} (incurring $d_0^{2^{s+1+\widetilde M_s+\widetilde L_s}}$), and noting that $\widetilde F_{l,c}(x,\omega)=f_l(x)$ reduces every box integral on $\widetilde X$ to the corresponding integral on $X$ along $\rho\circ\widetilde R_a,\rho\circ\widetilde c_\eta$, yield the stated inequalities and nonvanishing/nonconstancy conclusions (since $\phi\circ\rho=\widetilde\phi$ for every polynomially $l$-transverse $\phi:\Z^r\to\Z$, at least one of which always exists).
+\end{proof}
+
+\begin{remark}[Lacunary-to-full-sequence reduction]\label{rem:lacunary}
+Let $(X,\B,\mu)$ be a probability space and $a(x,n)$ measurable in $x$ for each $n\in\N$ with $|a(x,n)|\le 1$; write $\tilde a_N(x,n):=a(x,n)\ind_{[1,N]}(n)$. Fix $q\ge 1$. If for every rational $\eta\in(0,1)$ and $N_j:=\lfloor(1+\eta)^j\rfloor$ we have
+\[
+  \sum_{j=1}^{\infty} \E_X\!\left[\|\tilde a_{N_j}(x,\cdot)\|_{U^q([1,N_j])}^{2^q}\right] < \infty
+  \qquad\Bigl(\text{resp.\ } \sum_{j=1}^{\infty} \E_X\!\Bigl[\Bigl|\frac{1}{N_j}\sum_{n=1}^{N_j}a(x,n)\Bigr|^2\Bigr] < \infty\Bigr),
+\]
+then $\lim_{N\to\infty}\|\tilde a_N(x,\cdot)\|_{U^q([1,N])}=0$ (resp.\ $\lim_{N\to\infty}N^{-1}\sum_{n=1}^N a(x,n)=0$) for $\mu$-a.e.\ $x\in X$. Indeed, by Tonelli's theorem $\|\tilde a_{N_j}\|_{U^q([1,N_j])}\to 0$ a.s.\ for every $\eta\in(0,1)\cap\Q$; for $N_j\le N<N_{j+1}$ we have $N-N_j\le N_{j+1}-1-N_j<\eta N_j+1$, $\|\tilde a_{N_j}\|_{U^q([1,N])}\le\|\tilde a_{N_j}\|_{U^q([1,N_j])}$, and Lemma~\ref{lem:tools}\textup{(b)} bounds $\|\tilde a_N-\tilde a_{N_j}\|_{U^q([1,N])}\le C_q((N-N_j)/N)^{2^{-q}}$, so taking $\limsup_{N\to\infty}$ and then $\eta\downarrow 0$ along $\Q\cap(0,1)$ yields a.e.\ vanishing (and similarly $|A_N-A_{N_j}|\le 2(N-N_j)/N$).
+\end{remark}
+
+\section{Proofs of Theorem~\ref{thm:halfspace}, Lemma~\ref{lem:crs}, and Corollary~\ref{cor:pinsker}}\label{sec:halfspace}
+
+\begin{proof}[Proof of Theorem~\ref{thm:halfspace}]
+\emph{Part~\textup{(a)}.} We first prove the separable unique-peak martingale-cube vanishing identity: suppose $g\in L^\infty(\F_{m_0})$ satisfies $\E[g\mid\F_{m_0-1}]=0$, $q\ge 1$, $v_0,\dots,v_{q-1}\in\Z^r$ satisfy $\phi_T(v_a)\ne 0$, $u_0,\dots,u_{q-1}\in\Z\setminus\{0\}$, and $S^*$ is a nonempty finite set with shifts $c_\eta\in\Z^r$ ($\eta\in S^*$) such that the integers $\phi_T(c_\eta)$ ($\eta\in S^*$) are pairwise distinct. Then for any signs $\tau_\eta\in\{0,1\}$,
+\begin{equation}\label{eq:martcube}
+  \int_X \Delta_{T^{v_0}}^{u_0}\cdots\Delta_{T^{v_{q-1}}}^{u_{q-1}}\Bigl(\prod_{\eta\in S^*}\conj^{\tau_\eta}g(T^{c_\eta}x)\Bigr)\,d\mu(x) = 0.
+\end{equation}
+Indeed, expanding the $q$-fold difference writes the integrand as $\prod_{(\epsilon,\eta)\in\{0,1\}^q\times S^*} \conj^{|\epsilon|+\tau_\eta} g(T^{w(\epsilon,\eta)}x)$ where $w(\epsilon,\eta):=c_\eta+\sum_{a=0}^{q-1}\epsilon_a u_a v_a$. Because $\phi_T(w(\epsilon,\eta))=\phi_T(c_\eta)+\sum_{a=0}^{q-1}\epsilon_a u_a\phi_T(v_a)$ is separable in $\epsilon$ and $\eta$, letting $\eta^*\in S^*$ be the unique maximizer of $\eta\mapsto\phi_T(c_\eta)$ and setting $\epsilon^*_a:=\ind_{\{u_a\phi_T(v_a)>0\}}$ ($0\le a\le q-1$) yields the \emph{strict unique maximizer} $(\epsilon^*,\eta^*)$: for every $(\epsilon,\eta)\ne(\epsilon^*,\eta^*)$, either $\eta\ne\eta^*$ (lowering $\phi_T(c_\eta)$ by at least $1$) or $\epsilon\ne\epsilon^*$ (lowering $\sum_a\epsilon_a u_a\phi_T(v_a)$ by at least $1$), so $\phi_T(w(\epsilon,\eta))\le \phi_T(w(\epsilon^*,\eta^*))-1$. Set $p^*:=m_0+\phi_T(w(\epsilon^*,\eta^*))$. By covariance \eqref{eq:covfilt}, every factor $(\epsilon,\eta)\ne(\epsilon^*,\eta^*)$ is $\F_{m_0+\phi_T(w(\epsilon,\eta))}$-measurable, hence $\F_{p^*-1}$-measurable, whereas
+\[
+  \E\bigl[\conj^{|\epsilon^*|+\tau_{\eta^*}} g\circ T^{w(\epsilon^*,\eta^*)}\mid\F_{p^*-1}\bigr]
+  = \conj^{|\epsilon^*|+\tau_{\eta^*}}\bigl(\E[g\mid\F_{m_0-1}]\circ T^{w(\epsilon^*,\eta^*)}\bigr) = 0
+\]
+since $T^{w(\epsilon^*,\eta^*)}$ preserves $\mu$ and $\F_{p^*-1}=(T^{w(\epsilon^*,\eta^*)})^{-1}\F_{m_0-1}$. Conditioning on $\F_{p^*-1}$ proves \eqref{eq:martcube}.
+
+Now apply Theorem~\ref{thm:pet}\textup{(a)} (resp.~\textup{(b)}) when no cocycle is present, or Theorem~\ref{thm:pet}\textup{(d)} when a cocycle $A$ is present, to $f_l=g$; to unify notation, write $(M,L,S^*,R_a,c_\eta)$ (resp.\ $(M_s,L_s,S^*_s,R_a,c_\eta)$) for the resulting PET parameters and (projected, via $\rho$ when $A$ is present) polynomials in $\Z^r[\cdot]$. By Theorem~\ref{thm:pet}\textup{(c)}--\textup{(d)}, every polynomial $\phi_T\circ R_a$ ($0\le a\le L-1$) and $\phi_T\circ(c_\eta-c_{\eta'})$ ($\eta\ne\eta'\in S^*$) is nonzero in $\Z[h]$ (resp.\ $\Z[v,h]$). Let $D_1$ be the sum of their total degrees. By \eqref{eq:martcube}, a tuple $(h,u)\in\{1,\dots,N-1\}^M\times(-N,N)^L$ (resp.\ $(v,h,u)\in(-N,N)^{s+1}\times\{1,\dots,N-1\}^{M_s}\times(-N,N)^{L_s}$) can yield a nonzero integral only if some $u_a=0$ or some nonzero polynomial $\phi_T\circ R_a$ or $\phi_T\circ(c_\eta-c_{\eta'})$ vanishes. By Lemma~\ref{lem:polycount}\textup{(c)} \eqref{eq:sz} (noting that any degree-$0$ nonzero polynomial has empty zero set), the number of such degenerate tuples is at most $L(2N)^{M+L-1}+D_1(2N)^{M+L-1}$ (resp.\ $(L_s+D_{1,s})(2N)^{s+1+M_s+L_s-1}$), each contributing at most $1$. Dividing by $N^{M+L}$ (resp.\ $N^{s+1+M_s+L_s}$) and taking the $2^{M+L}$-th (resp.\ $2^{M_s+L_s}$-th) root yield the bounds of part~\textup{(a)} with $\gamma:=2^{-(M+L)}$ and $\gamma_s:=2^{-(M_s+L_s)}$.
+
+\emph{Part~\textup{(b)}.} Assume first that $f_l=g\in L^\infty(\F_{m_0})$ is a bounded $\phi$-martingale difference ($|g|\le 1$, $\E[g\mid\F_{m_0-1}]=0$). Since $\sum_{j=1}^\infty N_j^{-\gamma_s}<\infty$ for $N_j=\lfloor(1+\eta)^j\rfloor$, Remark~\ref{rem:lacunary} and part~\textup{(a)} give $\|\tilde g_x^{(A)}\|_{U^q([1,N])}\to 0$ a.e.\ for every $q\ge 1$ (including $q=1$ via \eqref{eq:gmono}), proving~\textup{(i)} for $g$.
+
+To prove~\textup{(ii)} for $g$, fix any integer $q\ge 1$, introduce formal parameters $y=(y_1,\dots,y_q)$, and consider the $q$-fold difference of $g_x^{(A)}(n)$ along $y\in\N^q$:
+\[
+  \prod_{\eta\in\{0,1\}^q}\conj^{|\eta|} g_x^{(A)}(n+\eta\cdot y).
+\]
+Using the free $\Z^r$-Haar lift \eqref{eq:haarsplit} on $(\widetilde X,\widetilde\mu)$ (or directly on $X$ when no cocycle is present), this product expands into $d_0^{2^q}$ untwisted $\Z^{r+1}$-polynomial products indexed by $\mathbf{c}\in\{1,\dots,d_0\}^{\{0,1\}^q}$, all sharing the exact same polynomial family $\widetilde\PP^{(y)}=\{\widetilde P_m(n+\eta\cdot y):1\le m\le k,\ \eta\in\{0,1\}^q\}$ with target subfamily $\mathcal{A}_l=\{(l,\eta):\eta\in\{0,1\}^q\}$ carrying $\conj^{|\eta|}g(x)$ (independent of $\omega$). Exactly as in the proof of Theorem~\ref{thm:pet}\textup{(b)}, $\widetilde\phi(w,m)=\phi_T(w+mv)$ satisfies \textup{(P1)}--\textup{(P3)} on $\widetilde\PP^{(y)}$. Hence Proposition~\ref{prop:sympet} produces integers $M^{(q)}\ge 0$, $L^{(q)}\ge 1$, a nonempty set $S^{*(q)}$, and nonzero polynomials $F_1(y,h),\dots,F_J(y,h)\in\Z[y,h]$ representing all $\widetilde\phi\circ R_a(y,h)$ and $\widetilde\phi\circ(c_\eta(y,h)-c_{\eta'}(y,h))$ ($\eta\ne\eta'\in S^{*(q)}$). For each $1\le t\le J$, write $F_t(y,h)=\sum_\alpha p_{t,\alpha}(y)h^\alpha$ and pick one multi-index $\alpha_t$ with $p_{t,\alpha_t}\not\equiv 0$ in $\Z[y]$. Define the algebraic bad set
+\[
+  \mathcal{Z}_q := \Bigl\{y\in\Z^q : \prod_{t=1}^{J} p_{t,\alpha_t}(y)=0\Bigr\}.
+\]
+For every fixed $y\in\N^q\setminus\mathcal{Z}_q$, every specialized polynomial $h\mapsto F_t(y,h)$ is nonzero in $\Z[h]$, so \eqref{eq:martcube} and Lemma~\ref{lem:polycount}\textup{(c)} \eqref{eq:sz} (in $h\in\{1,\dots,N-1\}^{M^{(q)}}$!) give
+\[
+  \left\|\frac{1}{N}\sum_{n=1}^{N}\prod_{\eta\in\{0,1\}^q}\conj^{|\eta|} g_x^{(A)}(n+\eta\cdot y)\right\|_{L^2(X)}
+  \le d_0^{2^q} C_{q,y}\, N^{-2^{-(M^{(q)}+L^{(q)})}},
+\]
+whence $\lim_{N\to\infty}\frac{1}{N}\sum_{n=1}^N\prod_{\eta\in\{0,1\}^q}\conj^{|\eta|}g_x^{(A)}(n+\eta\cdot y)=0$ for $\mu$-a.e.\ $x\in X$ by Remark~\ref{rem:lacunary}. Let $X_g\subseteq X$ be the countable intersection of these conull sets over all $q\ge 1$ and all $y\in\N^q\setminus\mathcal{Z}_q$. Fix $x\in X_g$ and $q\ge 1$. For any $H\ge 1$, the tuples $y\in\{0,\dots,H-1\}^q$ that either have a zero coordinate or lie in $\mathcal{Z}_q$ number at most $(q+2^{q-1}\deg(\prod_t p_{t,\alpha_t}))H^{q-1}$ by \eqref{eq:sz} applied on $\{0,\dots,H-1\}^q\subset(-H,H)^q$ (note that if $\deg(\prod_t p_{t,\alpha_t})=0$, the product is a nonzero integer constant so $\mathcal{Z}_q=\emptyset$ and the bound $qH^{q-1}$ holds directly), while all other tuples $y\in\{1,\dots,H-1\}^q\setminus\mathcal{Z}_q$ have limit $0$ as $N\to\infty$. Thus
+\[
+  \limsup_{N\to\infty}\frac{1}{H^q}\sum_{y\in\{0,\dots,H-1\}^q}
+  \left|\frac{1}{N}\sum_{n=1}^{N}\prod_{\eta\in\{0,1\}^q}\conj^{|\eta|}g_x^{(A)}(n+\eta\cdot y)\right|
+  \le \frac{q+2^{q-1}\deg(\prod_t p_{t,\alpha_t})}{H}\xrightarrow[H\to\infty]{} 0.
+\]
+By Lemma~\ref{lem:tools}\textup{(c)}, $\lim_{N\to\infty}\frac{1}{N}\sum_{n=1}^N w_n g_x^{(A)}(n)=0$ simultaneously for every nilsequence $w$ of every finite step on $X_g$.
+
+Now let $f_l\in L^\infty(\F_\infty)$ with $|f_l|\le 1$ and $\E[f_l\mid\F_{-\infty}]=0$. By forward and backward $L^2$-martingale convergence, $g^{(K)}:=\E[f_l\mid\F_K]-\E[f_l\mid\F_{-K}]$ ($K\ge 1$) is a finite sum of bounded $\phi$-martingale differences converging to $f_l$ in $L^2(\mu)$ as $K\to\infty$. Choose $K_j\to\infty$ such that $\|f_l-g^{(K_j)}\|_{L^2(\mu)}\le 2^{-j}$ for all $j\ge 1$. By linearity and the Gowers triangle inequality, each $g^{(K_j)}$ satisfies~\textup{(i)} and~\textup{(ii)} on a conull set $X_j$; let $g_x^{(A,j)}(n)$ denote the sequence obtained by replacing $f_l$ with $g^{(K_j)}$. Set $M_j(x):=\sup_{N\ge 1}\frac{1}{N}\sum_{n=1}^N |f_l-g^{(K_j)}|(T^{P_l(n)}x)$. By Lemma~\ref{lem:tools}\textup{(d)} \eqref{eq:mstmax},
+\[
+  \sum_{j=1}^{\infty}\|M_j\|_{L^1(X)} \le \sum_{j=1}^{\infty}\|M_j\|_{L^2(X)}
+  \le C_{P_l,r}\sum_{j=1}^{\infty}\|f_l-g^{(K_j)}\|_{L^2(X)} < \infty,
+\]
+so $M_j(x)\to 0$ as $j\to\infty$ on a conull set $X_{\max}\subseteq X$. Set $X_0:=X_{\max}\cap\bigcap_{j\ge 1} X_j$. For every $x\in X_0$ and every $q\ge 1$, applying Lemma~\ref{lem:tools}\textup{(b)} \eqref{eq:gl1asym} with $a=\tilde g_x^{(A)}$ ($|a|\le 1$, $M=1$) and $b=\tilde g_x^{(A,j)}$ gives
+\[
+  \|\tilde g_x^{(A)}\|_{U^q([1,N])}^{2^q}
+  \le \|\tilde g_x^{(A,j)}\|_{U^q([1,N])}\cdot (2^{q/2^q})^{2^q-1}
+    + 2^q M_j(x);
+\]
+taking $\limsup_{N\to\infty}$ kills the first term, and letting $j\to\infty$ yields~\textup{(i)}. Likewise, for any bounded nilsequence $w$ with $|w_n|\le W$,
+\[
+  \limsup_{N\to\infty}\left|\frac{1}{N}\sum_{n=1}^{N} w_n g_x^{(A)}(n)\right|
+  \le \limsup_{N\to\infty}\left|\frac{1}{N}\sum_{n=1}^{N} w_n g_x^{(A,j)}(n)\right| + W M_j(x)
+  = W M_j(x) \xrightarrow[j\to\infty]{} 0,
+\]
+proving~\textup{(ii)} on the single conull set $X_0$.
+
+\emph{Part~\textup{(c)}.} If $\mathcal{C}_{l,\PP}=\emptyset$ the claim is vacuous. Otherwise let $\mathcal{H}:=\overline{\Span}\bigcup_{\F\in\mathcal{C}_{l,\PP}}(L^2(\B)\ominus L^2(\F_{-\infty}))$, so $\mathcal{H}^\perp=\bigcap_{\F\in\mathcal{C}_{l,\PP}}L^2(\F_{-\infty})=L^2(\Pi_{\mathrm{half},l,\PP}(X))$. Since $L^\infty(X)\cap(L^2(\B)\ominus L^2(\F_{-\infty}))$ is dense in $L^2(\B)\ominus L^2(\F_{-\infty})$ and $L^2(X,\mu)$ is separable, there exists a countable sequence $(h_j)_{j\ge 1}$ with $h_j\in L^\infty(X)\cap(L^2(\B)\ominus L^2(\F^{(j)}_{-\infty}))$ ($\F^{(j)}\in\mathcal{C}_{l,\PP}$) whose linear span is dense in $\mathcal{H}$. Given $f_l\in L^\infty(X)\cap\mathcal{H}$ ($|f_l|\le 1$), choose finite linear combinations $p_j\in\Span\{h_1,h_2,\dots\}$ with $\|f_l-p_j\|_{L^2(\mu)}\le 2^{-j}$. Each $p_j$ satisfies~\textup{(i)} and~\textup{(ii)} on a conull set $X_j$ by part~\textup{(b)}, linearity, and the Gowers triangle inequality. Crucially, both Lemma~\ref{lem:tools}\textup{(d)} \eqref{eq:mstmax} and the asymmetric single-slot stability bound \eqref{eq:gl1asym} require \emph{no} uniform $L^\infty$-bound on $p_j$, so the exact same maximal-function transfer as in part~\textup{(b)} yields~\textup{(i)} and~\textup{(ii)} on $X_0:=X_{\max}\cap\bigcap_{j\ge 1} X_j$.
+\end{proof}
+
+\begin{lemma}[Self-contained non-ergodic half-space tail containment]\label{lem:crs}
+Let $(X,\B,\mu,T)$ be a measure-preserving $\Z^r$-action ($r\ge 1$) and let $\phi:\Z^r\to\Z$ be a surjective homomorphism. For any finite measurable partition $\QQ$ of $X$, set $\mathcal{H}_m(\QQ):=\bigvee_{\phi(v)\le m} T^{-v}\QQ$ and $\TT_\phi(\QQ):=\bigcap_{m\in\Z}\mathcal{H}_m(\QQ)$. Then $\TT_\phi(\QQ)\subseteq\Pi_{\Z^r}(X)$.
+\end{lemma}
+
+\begin{proof}
+Because $\phi:\Z^r\to\Z$ is surjective, changing $\Z$-basis via $\mathrm{GL}_r(\Z)$ puts $\phi(v_1,\dots,v_r)=v_r$. Equip $\Z^r$ with the reverse lexicographic order $<_{\mathrm{lex}}$ ($w<_{\mathrm{lex}}v$ iff $w_j<v_j$ at the largest coordinate $j$ where $w_j\ne v_j$), and let $\QQ_{\mathrm{lex}}^-:=\bigvee_{u<_{\mathrm{lex}}0} T^{-u}\QQ$. On the F\o lner boxes $B_N:=[-N,N]^{r-1}\times[0,N-1]$ ($N\ge 1$), set $\QQ_E:=\bigvee_{v\in E}T^{-v}\QQ$. Ordering $B_N$ by $<_{\mathrm{lex}}$, the entropy chain rule and $\Z^r$-invariance give
+\[
+  H(\QQ_{B_N}) = \sum_{v\in B_N} H\Bigl(\QQ\,\Big|\,\bigvee_{u\in B_N-v,\, u<_{\mathrm{lex}}0} T^{-u}\QQ\Bigr)
+  \ge |B_N|\,H(\QQ\mid\QQ_{\mathrm{lex}}^-).
+\]
+Conversely, for any $K\ge 1$ and $N>2K$, every $v\in B_{N,K}:=[-(N-K),N-K]^{r-1}\times[K,N-1-K]$ satisfies $v+[-K,K]^r\subseteq B_N$, so $H(\QQ_{B_N})\le |B_{N,K}|\,H(\QQ\mid\bigvee_{u\in[-K,K]^r,\,u<_{\mathrm{lex}}0}T^{-u}\QQ)+|B_N\setminus B_{N,K}|\,H(\QQ)$. Dividing by $|B_N|$, sending $N\to\infty$, and then sending $K\to\infty$ by upward martingale convergence for the finite partition $\QQ$ yield (without ergodicity)
+\begin{equation}\label{eq:lexent}
+  h_{\Z^r}(\QQ) = H(\QQ\mid\QQ_{\mathrm{lex}}^-).
+\end{equation}
+
+Now let $\mathcal{R}\subseteq\TT_\phi(\QQ)$ be any finite measurable partition. For every $N\ge 1$, $\mathcal{R}\subseteq\mathcal{H}_{-N}(\QQ)$, so for every $v\in B_N$ (which has $v_r\le N-1$), $T^{-v}\mathcal{R}\subseteq\mathcal{H}_{v_r-N}(\QQ)\subseteq\mathcal{H}_{-1}(\QQ)$. Thus $\mathcal{R}_{B_N}\subseteq\mathcal{H}_{-1}(\QQ)$, giving
+\begin{equation}\label{eq:crs1}
+  H(\mathcal{R}_{B_N}) + H(\QQ_{B_N}\mid\mathcal{H}_{-1}(\QQ))
+  \le H(\mathcal{R}_{B_N}) + H(\QQ_{B_N}\mid\mathcal{R}_{B_N})
+  = H(\QQ_{B_N}\vee\mathcal{R}_{B_N}).
+\end{equation}
+On the other hand, since every $v\in B_N$ has $v_r\ge 0$, every $w\in\Z^r$ with $w_r\le -1$ satisfies $w<_{\mathrm{lex}}v$; hence $\mathcal{H}_{-1}(\QQ)\vee\bigvee_{w\in B_N,\,w<_{\mathrm{lex}}v}T^{-w}\QQ\subseteq T^{-v}\QQ_{\mathrm{lex}}^-$. Applying the chain rule to $H(\QQ_{B_N}\mid\mathcal{H}_{-1}(\QQ))$ in $<_{\mathrm{lex}}$ order and using \eqref{eq:lexent} give
+\begin{equation}\label{eq:crs2}
+  H(\QQ_{B_N}\mid\mathcal{H}_{-1}(\QQ)) \ge |B_N|\,H(\QQ\mid\QQ_{\mathrm{lex}}^-) = |B_N|\,h_{\Z^r}(\QQ).
+\end{equation}
+Finally, given $\varepsilon>0$, since $\mathcal{R}\subseteq\bigvee_{v\in\Z^r}T^{-v}\QQ$, choose $K\ge 1$ and a finite partition $\mathcal{R}'\subseteq\QQ_{[-K,K]^r}$ with $H(\mathcal{R}\mid\mathcal{R}')<\varepsilon$. Then $\mathcal{R}'_{B_N}\subseteq\QQ_{B_N+[-K,K]^r}$, so subadditivity gives
+\[
+  H(\QQ_{B_N}\vee\mathcal{R}_{B_N})
+  \le H(\QQ_{B_N+[-K,K]^r}) + H(\mathcal{R}_{B_N}\mid\mathcal{R}'_{B_N})
+  \le H(\QQ_{B_N+[-K,K]^r}) + |B_N|\varepsilon.
+\]
+Combining with \eqref{eq:crs1} and \eqref{eq:crs2}, dividing by $|B_N|$, and letting $N\to\infty$ (noting $|(B_N+[-K,K]^r)\setminus B_N|/|B_N|\to 0$) give $h_{\Z^r}(\mathcal{R})+h_{\Z^r}(\QQ)\le h_{\Z^r}(\QQ)+\varepsilon$. Since $h_{\Z^r}(\QQ)\le H(\QQ)<\infty$ and $\varepsilon>0$ is arbitrary, $h_{\Z^r}(\mathcal{R})=0$, so $\mathcal{R}\subseteq\Pi_{\Z^r}(X)$. Hence $\TT_\phi(\QQ)\subseteq\Pi_{\Z^r}(X)$.
+\end{proof}
+
+\begin{proof}[Proof of Corollary~\ref{cor:pinsker}]
+Write $G=F\times G_1$ with $F$ finite and $G_1\cong\Z^{r_1}$. Since $T^{\lead(P_l)}$ has infinite order in $G$, we have $r_1\ge 1$, and the $G_1$-projections $\bar v_0:=\pi_{G_1}(T^{\lead(P_l)})$ and $\bar v_m:=\pi_{G_1}(T^{\lead(P_l-P_m)})$ ($m\ne l$) are all nonzero in $G_1\cong\Z^{r_1}$. Avoiding the $k$ proper hyperplanes $\bar v_m^\perp$ in $\Q^{r_1}$, clearing denominators, and dividing by the greatest common divisor yield a surjective homomorphism $\phi_1:G_1\to\Z$ nonzero on all $k$ vectors; extending trivially on $F$ via $\phi(a,v):=\phi_1(v)$ gives a homomorphism $\phi:G\to\Z$ that is polynomially $l$-transverse for $(\PP,T)$.
+
+For any finite partition $\QQ$ of $X$, setting $\QQ':=\bigvee_{a\in F}a^{-1}\QQ$ gives $\QQ_{F\times B_N}=\QQ'_{B_N}$ and $h_{G_1}(\QQ)\le h_{G_1}(\QQ')=|F|h_G(\QQ)\le |F|h_{G_1}(\QQ)$ (the last inequality by subadditivity over $a\in F$), whence $\Pi_{G_1}(X)=\Pi_G(X)$.
+
+Now let $f_l\in L^\infty(X)$ with $|f_l|\le 1$ and $\E[f_l\mid\Pi_G(X)]=0$. For each $j\ge 1$, quantize the range of $f_l$ into a finite partition $\QQ_j$ with $\|f_l-\E[f_l\mid\QQ_j]\|_{L^2}\le 2^{-j}$, saturate under $F$ by setting $\QQ'_j:=\bigvee_{a\in F}a^{-1}\QQ_j$, and define $\F^{(j)}_m:=\bigvee_{\phi(g)\le m}g^{-1}\QQ'_j=\bigvee_{\phi_1(v)\le m}v^{-1}\QQ'_j$. Then $(\F^{(j)}_m)$ is a $G$-covariant $\phi$-filtration whose tail $\F^{(j)}_{-\infty}=\TT_{\phi_1}(\QQ'_j)$ lies inside $\Pi_{G_1}(X)=\Pi_G(X)$ by Lemma~\ref{lem:crs}. Setting $h_j:=\E[f_l\mid\F^{(j)}_\infty]$ gives $|h_j|\le 1$, $\E[h_j\mid\F^{(j)}_{-\infty}]=0$, and $\|f_l-h_j\|_{L^2}\le\|f_l-\E[f_l\mid\QQ_j]\|_{L^2}\le 2^{-j}$. Each $h_j$ satisfies conclusions~\textup{(i)} and~\textup{(ii)} of Theorem~\ref{thm:halfspace}\textup{(b)}, and transferring from $h_j$ to $f_l$ via Lemma~\ref{lem:tools}\textup{(d)} and \eqref{eq:gl1asym} (as in Theorem~\ref{thm:halfspace}\textup{(b)}, requiring no separability of $L^2$) yields the first statement.
+
+For the completely positive $G$-entropy consequence, telescoping $f_m=\int f_m+(f_m-\int f_m)$ across $m=1,\dots,k$ reduces the average to $(\prod_{m=1}^k \int f_m)\,N^{-1}\sum_{n=1}^N w_n$ on a single conull set; for every basic nilsequence $w_n=F(\tau^n x_0)$, $\lim_{N\to\infty}N^{-1}\sum_{n=1}^N w_n$ exists by Leibman~\cite[Theorem~A]{Leibman}, extending to all nilsequences by uniform approximation.
+\end{proof}
+
+\section{Proof of Theorem~\ref{thm:zeroent}}\label{sec:zeroent}
+
+\begin{proof}[Proof of Theorem~\ref{thm:zeroent}\textup{(a)}]
+Because $(X_0,\B_0,\mu_0)$ is a standard probability space, Kolmogorov extension equips the inverse limit $\widetilde X:=\{(x_n)_{n\in\Z}\in X_0^\Z:\Phi(x_n)=x_{n+1}\}$ with a unique $\tilde\Phi$-invariant probability measure $\tilde\mu$ satisfying $(\pi_0)_*\tilde\mu=\mu_0$, where $\tilde\Phi((x_n))=(x_{n+1})$ and $\pi_r((x_n))=x_r$. Each commuting automorphism $h_m$ lifts coordinatewise to $\tilde h_m((x_n))=(h_m(x_n))$, commuting with $\tilde\Phi$ and preserving $\tilde\mu$.
+
+Let $G=\Z^r$ act on $Y$ via $T_1,\dots,T_{r-1},S_0$, define $\phi:G\to\Z$ by $\phi(w_1,\dots,w_{r-1},w_r):=-w_r$, and define $\F_m:=\pi^{-1}(\pi_{-m}^{-1}(\B_0))$ for $m\in\Z$. Since $\pi_{-m+1}=\Phi\circ\pi_{-m}$, we have $\F_{m-1}\subseteq\F_m$. Since $\pi\circ T_j=\tilde h_j\circ\pi$ with $\tilde h_j^{-1}\pi_{-m}^{-1}(\B_0)=\pi_{-m}^{-1}(\B_0)$ ($1\le j\le r-1$) and $\pi\circ S_0=\tilde\Phi\circ\pi$ with $\tilde\Phi^{-1}\pi_{-m}^{-1}(\B_0)=\pi_{-m+1}^{-1}(\B_0)$, we obtain $T_j^{-1}\F_m=\F_m=\F_{m+\phi(e_j)}$ and $S_0^{-1}\F_m=\F_{m-1}=\F_{m+\phi(e_r)}$, so $(\F_m)$ is a $G$-covariant $\phi$-filtration with $\F_\infty=\pi^{-1}(\widetilde\B)$. Since $g\mapsto g\circ(\pi_0\circ\pi)$ is an $L^2$-isometry from $L^2(X_0,\Phi^{-m}\B_0,\mu_0)$ onto $L^2(Y,\F_{-m},\mu_Y)$ for every $m\ge 1$, we have $\F_{-\infty}=\pi^{-1}(\pi_0^{-1}(\TT(\Phi)))$ modulo $\mu_Y$-null sets.
+
+For $P_m(n)=(Q_m(n),p_m(n))\in\Z^{r-1}[n]\times\Z[n]$, we have $\phi(P_m(n))=-p_m(n)$. The degree hypotheses $\deg(p_l)\ge\max\{1,\deg(Q_l)\}$ and $\deg(p_l-p_m)\ge\max\{1,\deg(Q_l-Q_m)\}$ ($m\ne l$) yield $\deg(\phi\circ P_l)=\deg(p_l)=\deg(P_l)\ge 1$ and $\deg(\phi\circ(P_l-P_m))=\deg(p_l-p_m)=\deg(P_l-P_m)\ge 1$, so $\phi$ is polynomially $l$-transverse for $\PP$. Theorem~\ref{thm:halfspace}\textup{(b)} immediately gives the reduction claim. When $\Phi$ is exact, $Y=\widetilde X$, and the degree hypotheses hold for every slot, telescoping $f_m=c_m+(f_m-c_m)$ ($c_m:=\int f_m\,d\tilde\mu$) reduces the average to $(\prod_{m=1}^k c_m)\,N^{-1}\sum_{n=1}^N w_n$, which converges by~\cite[Theorem~A]{Leibman} and uniform approximation.
+
+For the bipermutive cellular automaton $\Phi(x)_n=x_n*x_{n+1}$ on $(A_0^\Z,m_{A_0}^{\otimes\Z})$ ($q_0=|A_0|\ge 2$), left-cancellation uniquely determines $x_{j+1},\dots,x_{j+L}$ from $x_j\in A_0$ and $\Phi(x)_{[j,j+L-1]}$, so every length-$L$ cylinder has $q_0$ disjoint preimage cylinders of length $L+1$ and measure $q_0^{-(L+1)}$, proving $\Phi$ preserves $m_{A_0}^{\otimes\Z}$ and commutes with the shift $\sigma$. For exactness, we induct on $m\ge 1$ to show that $x\mapsto(x_0,\dots,x_{m-1})$ maps $\Phi^{-m}(\{y\})$ bijectively onto $A_0^m$ for every $y\in A_0^\Z$: for $m=1$, right- and left-cancellation uniquely determine $(x_n)_{n<0}$ and $(x_n)_{n>0}$ from $x_0$ and $y$; for $m\to m+1$, given $x_0\in A_0$ and $(z_0,\dots,z_{m-1})\in A_0^m$ (the first $m$ coordinates of $z\in\Phi^{-m}(\{y\})$), left-cancellation recursively determines $(x_1,\dots,x_m)$ bijectively from $(z_0,\dots,z_{m-1})$, and $z=\Phi(x)$ determines the remaining coordinates of $x$. By $\sigma$-invariance, for $m\ge 2R+1$, every cylinder $C$ on $[-R,R]$ is independent of $\Phi^{-m}\B_0$, forcing $\TT(\Phi)$ to be trivial. On $\widetilde X\subset A_0^{\Z^2}$, letting $\PP_0$ denote the time-$(0,0)$ single-coordinate partition, the rule $x(j,t+1)=x(j,t)*x(j+1,t)$ determines $[0,L-1]^2$ uniquely from $[0,2L-1]\times\{0\}$, so $\bigvee_{0\le j,t<L}\tilde\sigma^{-j}\tilde\Phi^{-t}\PP_0$ has at most $q_0^{2L}$ atoms and $h_{\Z^2}(\tilde\sigma,\tilde\Phi)\le\lim_{L\to\infty}(2L\log q_0)/L^2=0$. Finally, the $5\times 5$ multiplication table on $A_0=\{0,1,2,3,4\}$
+\[
+  \begin{array}{c|ccccc}
+    * & 0 & 1 & 2 & 3 & 4\\\hline
+    0 & 0 & 1 & 2 & 3 & 4\\
+    1 & 1 & 0 & 3 & 4 & 2\\
+    2 & 2 & 3 & 4 & 0 & 1\\
+    3 & 3 & 4 & 1 & 2 & 0\\
+    4 & 4 & 2 & 0 & 1 & 3
+  \end{array}
+\]
+has every row and column a permutation of $A_0$ with two-sided identity $0$, is non-associative since $(1*2)*3=3*3=2\ne 1=1*0=1*(2*3)$, and is not isotopic to the unique group $\Z/5\Z$ of order $5$ because $\{0,1\}\times\{0,1\}$ forms a $2\times 2$ Latin subsquare (an isotopy invariant), whereas in $\Z/5\Z$ distinct rows $a\ne b$ and columns $c\ne d$ taking only two values would force $a+c\equiv b+d$ and $a+d\equiv b+c\pmod 5$, hence $2(a-b)\equiv 0\pmod 5$, impossible.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:zeroent}\textup{(b)}]
+Work in the adapted $\Z$-basis of $\Z^d$ where $\phi(v)=v_d$ and write $u'=(u_1,\dots,u_{d-1})$. Multiplying $f$ by the unit $u_d^{-q}f_{r_0}(u')^{-1}\in R_d^\times$ gives a monic polynomial $\tilde f(u',u_d)=u_d^{r_0}+\sum_{j=0}^{r_0-1}\tilde f_j(u')u_d^j\in R_{d-1}[u_d]$ with $\tilde f_0=f_{r_0}^{-1}f_0\in R_{d-1}\setminus(\{0\}\cup R_{d-1}^\times)$. Since $f$ is irreducible in $R_d=R_{d-1}[u_d,u_d^{-1}]$ and $u_d\nmid\tilde f$ in $R_{d-1}[u_d]$ (as $\tilde f_0\ne 0$), $\tilde f$ is irreducible in the Noetherian UFD $R_{d-1}[u_d]$ ($K\in\{\Z,\mathbb{F}_p\}$). Thus $S:=R_{d-1}[u_d]/(\tilde f)$ is a Noetherian integral domain in which $u_d\ne 0$ (since $\tilde f$ is monic with $\tilde f_0\ne 0$) and $u_d S\subsetneq S$ (evaluating $1=u_d a+\tilde f b$ at $u_d=0$ would make $\tilde f_0$ a unit in $R_{d-1}$).
+
+We verify Krull's intersection identity (cf.~\cite{AM})
+\begin{equation}\label{eq:krull}
+  J := \bigcap_{m=1}^{\infty} u_d^m S = \{0\}
+\end{equation}
+directly: if $x\in J$, then for every $m\ge 1$ we have $x=u_d y_m$ with $y_m\in u_d^m S$; canceling $u_d\ne 0$ in the domain $S$ shows all $y_m$ equal a single $y\in J$, so $J=u_d J$. Because $S$ is Noetherian, $J=Sg_1+\cdots+Sg_t$ is finitely generated, giving an $S$-matrix $A=(a_{ij})$ with $(I_t-u_d A)(g_1,\dots,g_t)^T=0$. Multiplying by $\operatorname{adj}(I_t-u_d A)$ yields $\det(I_t-u_d A)g_i=0$ for all $i$. Since $\det(I_t-u_d A)\equiv 1\pmod{u_d S}$ and $u_d S\subsetneq S$, we have $\det(I_t-u_d A)\ne 0$, forcing $g_i=0$ in the domain $S$ and proving \eqref{eq:krull}.
+
+Since $u_d\ne 0$ in the domain $S$, localization embeds $S\hookrightarrow M:=S[u_d^{-1}]=R_d/(f)=\widehat{X_f}$. For each $m\in\Z$, let $\F_m^0:=\sigma(\{\chi\in u_d^{-m}S\})\subseteq\B(X_f)$ and $\F_m:=\pi^{-1}(\F_m^0)\subseteq\B(Y)$. Then $u_d^{-(m-1)}S=u_d(u_d^{-m}S)\subseteq u_d^{-m}S$ gives $\F_{m-1}\subseteq\F_m$, $\bigcup_{m\in\Z}u_d^{-m}S=M$ gives $\F_\infty=\pi^{-1}(\B(X_f))$ by Stone--Weierstrass, and for $v=(v',v_d)\in\Z^d$, multiplying characters by $u^v=(u')^{v'}u_d^{v_d}$ maps $u_d^{-m}S$ onto $u_d^{-(m-v_d)}S$ (since $(u')^{v'}\in R_{d-1}^\times\subseteq S^\times$), giving $(T^v)^{-1}\F_m=\F_{m+(-\phi)(v)}$. By Fourier analysis on the compact quotient $X_f/(u_d^{-m}S)^\perp$, $L^2(\F_m^0)=\overline{\Span}\{\chi\in u_d^{-m}S\}$, so any $g\in\bigcap_{m\in\Z}L^2(\F_m^0)$ has Fourier support inside $\bigcap_{m\ge 1}u_d^m S=\{0\}$ by \eqref{eq:krull}; thus $\F_{-\infty}=\{\emptyset,Y\}$ modulo null sets. Since $-\phi$ is polynomially $l$-transverse for $\PP$ whenever $\phi$ is, Theorem~\ref{thm:halfspace}\textup{(b)} proves the general reduction claim.
+
+Now specialize to Ledrappier's three-dot system $X_{\mathrm{Led}}=\widehat{\mathbb{F}_2[u_1^{\pm 1},u_2^{\pm 1}]/(1+u_1+u_2)}$ (which has zero $\Z^2$-entropy by part~\textup{(a)}, being the bipermutive CA on $(\mathbb{F}_2,+)$). Here $f(u_1,u_2)=1+u_1+u_2$ is irreducible in $\mathbb{F}_2[u_1^{\pm 1},u_2^{\pm 1}]$. Let $P_1(n)=(p_1(n),0)$, $P_2(n)=(0,p_2(n))$, $P_3(n)=(p_3(n),p_3(n))$ with nonconstant $p_1,p_2,p_3\in\Z[n]$ satisfying $\deg(2p_3-p_1)=\max\{\deg p_3,\deg p_1\}$ and $\deg(2p_3-p_2)=\max\{\deg p_3,\deg p_2\}$.
+\begin{enumerate}[label=\textup{(\arabic*)},leftmargin=2em]
+  \item \emph{Peeling slot $3$ on any commuting extension $\pi:Y\to X_{\mathrm{Led}}$.} Let $\phi_3(a,b):=a+b$ and change basis to $s:=u_1 u_2^{-1}$, $t:=u_2$ (so $u_1^a u_2^b=s^a t^{a+b}$). Writing $\tilde t:=t^{-1}$ (corresponding to $-\phi_3$), we have $\tilde t\cdot f = \tilde t + (1+s)\in\mathbb{F}_2[s^{\pm 1}][\tilde t]$, with leading coefficient $1\in\mathbb{F}_2[s^{\pm 1}]^\times$ and constant term $1+s\notin\mathbb{F}_2[s^{\pm 1}]^\times$. Now $(-\phi_3)(P_3)=-2p_3$ has $\deg(-2p_3)=\deg p_3=\deg P_3\ge 1$; $(-\phi_3)(P_3-P_1)=-(2p_3-p_1)$ has degree $\max\{\deg p_3,\deg p_1\}=\max\{\deg(p_3-p_1),\deg p_3\}=\deg(P_3-P_1)\ge 1$; and symmetrically $\deg((-\phi_3)(P_3-P_2))=\deg(P_3-P_2)\ge 1$. Hence $-\phi_3$ is polynomially $3$-transverse, proving~\textup{(ii)} (and for $p_1=p_2=p$, $P_1-P_2=p(n)(1,-1)$ has $\deg(P_3-P_1)=\max\{\deg p_3,\deg p\}\ge\deg p$, satisfying Theorem~\ref{thm:pet}\textup{(d)}).
+  \item \emph{Peeling slots $1$ and $2$ on $X_{\mathrm{Led}}$.} After reducing $f_3$ to $\int f_3$, we are left with the two-slot average $(P_1,P_2)=((p_1,0),(0,p_2))$ on $X_{\mathrm{Led}}$. By $u_1\leftrightarrow u_2$ symmetry of $1+u_1+u_2$, assume without loss of generality that $\deg p_1\ge\deg p_2$. Take $\phi_1(a,b):=a$: then $f=(1+u_2)+1\cdot u_1$ satisfies the vertex/face condition, $\deg(\phi_1\circ P_1)=\deg p_1=\deg P_1\ge 1$, and $\deg(\phi_1\circ(P_1-P_2))=\deg p_1=\max\{\deg p_1,\deg p_2\}=\deg(P_1-P_2)\ge 1$, peeling $f_1-\int f_1$. Finally, take $\phi_2(a,b):=b$: $f=(1+u_1)+1\cdot u_2$ and $\deg(\phi_2\circ P_2)=\deg p_2=\deg P_2\ge 1$ peel $f_2-\int f_2$, and~\cite[Theorem~A]{Leibman} settles the constant term, proving~\textup{(i)}.
+\end{enumerate}
+\end{proof}
+
+\section{Gaussian edge-cover identity and Proofs of Theorems~\ref{thm:gauss} and~\ref{thm:sharp}}\label{sec:gauss}
+
+\begin{lemma}[Exact Gaussian edge-cover identity and bound]\label{lem:edgecover}
+Let $V$ be a finite set and let $(Y_v)_{v\in V}$ be jointly centered real Gaussian random variables with $c_v:=\E[e^{\mathrm{i}Y_v}]=e^{-\frac{1}{2}\Var(Y_v)}\in(0,1]$. Setting $y_{\{u,w\}}:=e^{-\Cov(Y_u,Y_w)}-1$ for $\{u,w\}\in\binom{V}{2}$, we have the exact identity
+\begin{equation}\label{eq:edgecover}
+  \E\Bigl[\prod_{v\in V}\bigl(e^{\mathrm{i}Y_v}-c_v\bigr)\Bigr]
+  = \Bigl(\prod_{v\in V} c_v\Bigr)\sum_{\substack{E\subseteq\binom{V}{2}\\\bigcup E = V}}\prod_{e\in E} y_e,
+\end{equation}
+where $\bigcup E:=\bigcup_{\{u,w\}\in E}\{u,w\}$. Consequently, if $|V|\ge 2$ is even and $\max_{u\ne w\in V}|\Cov(Y_u,Y_w)|\le\delta\le\frac{1}{2}$, then
+\begin{equation}\label{eq:edgebound}
+  \left|\E\Bigl[\prod_{v\in V}\bigl(e^{\mathrm{i}Y_v}-c_v\bigr)\Bigr]\right|
+  \le 2^{\binom{|V|}{2}}\bigl((e-1)\delta\bigr)^{|V|/2}.
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+Expanding $\prod_{v\in V}(e^{\mathrm{i}Y_v}-c_v)$ over $A\subseteq V$ and substituting $\E[\prod_{v\in A}e^{\mathrm{i}Y_v}]=(\prod_{v\in A}c_v)\prod_{e\in\binom{A}{2}}(1+y_e)$ yield
+\begin{align*}
+  \E\Bigl[\prod_{v\in V}\bigl(e^{\mathrm{i}Y_v}-c_v\bigr)\Bigr]
+  &= \Bigl(\prod_{v\in V} c_v\Bigr)\sum_{A\subseteq V}(-1)^{|V\setminus A|}\sum_{E\subseteq\binom{A}{2}}\prod_{e\in E} y_e \\
+  &= \Bigl(\prod_{v\in V} c_v\Bigr)\sum_{E\subseteq\binom{V}{2}}\Bigl(\prod_{e\in E}y_e\Bigr)\sum_{\bigcup E\subseteq A\subseteq V}(-1)^{|V\setminus A|}.
+\end{align*}
+The inner sum equals $(1-1)^{|V\setminus\bigcup E|}=\ind_{\{\bigcup E=V\}}$, proving \eqref{eq:edgecover}. For $|a|\le\delta\le\frac{1}{2}<1$, convexity gives $|e^a-1|\le e^{|a|}-1\le(e-1)|a|\le(e-1)\delta<1$. Since every edge cover $E$ of $V$ has $|E|\ge |V|/2$, we obtain $\prod_{e\in E}|y_e|\le((e-1)\delta)^{|V|/2}$; summing over at most $2^{\binom{|V|}{2}}$ subsets $E$ with $\prod c_v\le 1$ yields \eqref{eq:edgebound}.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:gauss}]
+\emph{Part~\textup{(a)}.} Take first $f\in\mathcal{D}$ (nonzero; rescaling by $\|f\|_\infty^{-1}$ adjusts only $C_f$ in \eqref{eq:qmix}) and apply Theorem~\ref{thm:pet}\textup{(a)} (or \textup{(d)} with the lifted parameters when a cocycle $A$ is present) with $f_l=f\circ\pi$; write $(M,L,S^*,R_a,c_\eta)$ for the resulting PET parameters and (projected, via $\rho$ when $A$ is present) polynomials in $\Z^r[h]$. Each box integral in \eqref{eq:petL2} has the form
+\[
+  \int_X \prod_{(\epsilon,\eta)\in\{0,1\}^L\times S^*}\conj^{|\epsilon|+\sigma_\eta} f\bigl(T^{V(\epsilon,\eta;h,u)}x\bigr)\,d\mu(x),
+  \qquad V(\epsilon,\eta;h,u):=c_\eta(h)+\sum_{a=0}^{L-1}\epsilon_a u_a R_a(h).
+\]
+For any distinct $(\epsilon,\eta)\ne(\epsilon',\eta')$ in $\{0,1\}^L\times S^*$, the vector polynomial $V(\epsilon,\eta;h,u)-V(\epsilon',\eta';h,u)\in\Z^r[h,u]$ has total degree at least $1$ in $(h,u)$: if $\epsilon=\epsilon'$ it equals $c_\eta(h)-c_{\eta'}(h)$, which has $\deg_h\ge 1$ by Theorem~\ref{thm:pet}\textup{(a),(c),(d)}; if $\epsilon\ne\epsilon'$, choosing $a_0$ with $\epsilon_{a_0}\ne\epsilon'_{a_0}$ gives coefficient $\pm R_{a_0}(h)\not\equiv 0$ of the indeterminate $u_{a_0}$, hence degree $1$ in $u_{a_0}$. Selecting one coordinate polynomial of total degree $\ge 1$ for each distinct pair and applying Lemma~\ref{lem:polycount}\textup{(c)} \eqref{eq:smallval} with $B=N^{1/2}$ ($N\ge 2$) show that the bad tuples $(h,u)\in\{1,\dots,N-1\}^M\times(-N,N)^L$ where $\Delta(\{V(\epsilon,\eta;h,u)\})<N^{1/2}$ number at most $C_1 N^{M+L-1/2}$, contributing $O(N^{-1/2})$ after dividing by $N^{M+L}$. On every remaining tuple, all $K=2^L|S^*|$ vertices are distinct with $\Delta(F)\ge N^{1/2}$, so \eqref{eq:qmix} bounds the integral by $C_f(\log(2+N^{1/2}))^{-\beta}\le C'_f(\log N)^{-\beta}$. Taking the $2^{M+L-1}$-th root of \eqref{eq:petL2} gives
+\[
+  \left\|\frac{1}{N}\sum_{n=1}^{N} g_y^{(A)}(n)\right\|_{L^2(Y)}^2
+  \le C''_f\Bigl((\log N)^{-\beta/2^{M+L-1}} + N^{-2^{-(M+L)}}\Bigr),
+\]
+which is summable along every lacunary sequence $N_j=\lfloor(1+\eta)^j\rfloor$ since $\beta>2^{M+L-1}$, so Remark~\ref{rem:lacunary} gives $\frac{1}{N}\sum_{n=1}^N g_y^{(A)}(n)\to 0$ a.e. In the second case, applying the exact same separation count to \eqref{eq:petUk} (using Theorem~\ref{thm:pet}\textup{(b),(c),(d)}, which guarantees $R_a\not\equiv 0$ and $\deg_{v,h}(c_\eta-c_{\eta'})\ge 1$ for distinct $\eta,\eta'\in S^*_s$, so every vertex difference has total degree $\ge 1$ in $(v,h,u)$) over $(v,h,u)\in(-N,N)^{s+1}\times\{1,\dots,N-1\}^{M_s}\times(-N,N)^{L_s}$ yields $\E_Y[\|\tilde g_y^{(A)}\|_{U^{s+1}([1,N])}^{2^{s+1}}]\le C_{f,s}((\log N)^{-\beta/2^{M_s+L_s}}+N^{-2^{-(M_s+L_s+1)}})$, which is lacunary-summable since $\beta>2^{M_s+L_s}$. Remark~\ref{rem:lacunary} gives $\|\tilde g_y^{(A)}\|_{U^{s+1}([1,N])}\to 0$ a.e.\ for infinitely many $s$, hence for all $q\ge 1$ by \eqref{eq:gmono}. Linearity and the Gowers triangle inequality extend both conclusions to $\Span(\mathcal{D})$. For general $\tilde f_l\in L^\infty_0(X)$ ($|\tilde f_l|\le 1$), choose $p_j\in\Span(\mathcal{D})$ with $\|\tilde f_l-p_j\|_{L^2(X)}\le 2^{-j}$ and transfer via Lemma~\ref{lem:tools}\textup{(d)} \eqref{eq:mstmax} and asymmetric \eqref{eq:gl1asym} exactly as in Theorem~\ref{thm:halfspace}\textup{(b)}. Finally, for any real polynomial $Q\in\R[n]$ of degree $q-1$, the $q$-th finite difference of $Q$ vanishes identically, so $\|e(Q(\cdot))\tilde g_y^{(A)}\|_{U^q([1,N])}=\|\tilde g_y^{(A)}\|_{U^q([1,N])}$, and \eqref{eq:gmono} yields $|N^{-1}\sum_{n=1}^N e(Q(n))g_y^{(A)}(n)|\le 2^{(q-1)/4}\|\tilde g_y^{(A)}\|_{U^q([1,N])}\to 0$ simultaneously for all $Q\in\R[n]$.
+
+\emph{Part~\textup{(b)}.} Let $(X_u)_{u\in\Z^r}$ be the coordinate stationary real Gaussian process on $(X_{\mathrm{dec}},\mu_{\mathrm{dec}})$ with $\Cov(X_u,X_w)=\widehat{\sigma_{\mathrm{dec}}}(u-w)$. For any finite $F\subset\Z^r$ (of radius $R_F:=\max_{p\in F}\|p\|_\infty$) and $t=(t_p)_{p\in F}\in\R^F$, put $W(x):=\sum_{p\in F}t_p X_p(x)$ and
+\begin{equation}\label{eq:gexp}
+  b(x) := \frac{1}{2}\bigl(e^{\mathrm{i}W(x)}-\E[e^{\mathrm{i}W}]\bigr).
+\end{equation}
+Then $|b|\le 1$, $\E[b]=0$, and $\E[e^{\mathrm{i}W}]=e^{-\frac{1}{2}\Var(W)}\in(0,1]$ is real, so $\conj^\tau b(T^u x)=\frac{1}{2}(e^{\mathrm{i}(-1)^\tau W(T^u x)}-\E[e^{\mathrm{i}W}])$. Moreover, for any $u,w\in\Z^r$,
+\begin{equation}\label{eq:Wcov}
+  \bigl|\Cov\bigl(W(T^u x),W(T^w x)\bigr)\bigr|
+  \le \Bigl(\sum_{p\in F}|t_p|\Bigr)^2 \sup_{\|z\|_\infty\ge\max(0,\|u-w\|_\infty-2R_F)}|\widehat{\sigma_{\mathrm{dec}}}(z)|.
+\end{equation}
+For any $1$-bounded $a\in L^\infty(Z)$ and $b$ of the form \eqref{eq:gexp}, consider $\tilde f_l=a\otimes b$ on $Y_0=Z\times X_{\mathrm{dec}}$. By product-measure factorization and $|a|\le 1$, every box integral of $a\otimes b$ over any vertex set $\mathcal{V}=\{V(\epsilon,\eta)\}$ of even cardinality $|\mathcal{V}|$ satisfies
+\begin{equation}\label{eq:prodfact}
+  \left|\int_{Y_0}\prod_{v\in\mathcal{V}}\conj^{\tau_v}(a\otimes b)(T^v y_0)\,d(\mu_Z\times\mu_{\mathrm{dec}})\right|
+  \le \left|\int_{X_{\mathrm{dec}}}\prod_{v\in\mathcal{V}}\conj^{\tau_v} b(T^v x)\,d\mu_{\mathrm{dec}}(x)\right|.
+\end{equation}
+
+\emph{Subcase~\textup{(i)} (logarithmic decay, $\alpha>2^{M}/|S^*|$):} Applying Theorem~\ref{thm:pet}\textup{(a)} (or \textup{(d)} with the lifted parameters when a cocycle $A$ is present) to $a\otimes b$ and splitting $(h,u)\in\{1,\dots,N-1\}^M\times(-N,N)^L$ by Lemma~\ref{lem:polycount}\textup{(c)} \eqref{eq:smallval} ($B=N^{1/2}$, justified as in part~\textup{(a)} since every vertex difference has total degree $\ge 1$ in $(h,u)$), on all good tuples we have $\Delta(\{V(\epsilon,\eta;h,u)\})\ge N^{1/2}$. For $N$ large enough that $N^{1/2}-2R_F\ge\frac{1}{2}N^{1/2}$ and \eqref{eq:Wcov} is $\le\frac{1}{2}$, Lemma~\ref{lem:edgecover} \eqref{eq:edgebound} with $|\mathcal{V}|=2^L|S^*|$ bounds the integral by $C_{F,t}(\log N)^{-\alpha\cdot 2^{L-1}|S^*|}$. Taking the $2^{M+L-1}$-th root of \eqref{eq:petL2} bounds $\|N^{-1}\sum_{n=1}^N g_y^{(A)}(n)\|_{L^2(Y)}^2$ by $C'(\log N)^{-\alpha|S^*|/2^{M}}+O(N^{-2^{-(M+L)}})$, which is summable along every lacunary sequence $N_j=\lfloor(1+\eta)^j\rfloor$ since $\alpha|S^*|/2^M>1$. Remark~\ref{rem:lacunary} gives $\frac{1}{N}\sum_{n=1}^N g_y^{(A)}(n)\to 0$ a.e.\ for $a\otimes b$.
+
+\emph{Subcase~\textup{(ii)} (polynomial decay, any $\delta>0$):} Apply Theorem~\ref{thm:pet}\textup{(b)} (or \textup{(d)} when a cocycle $A$ is present) to $a\otimes b$ for any $s\ge 1$. On good tuples $(v,h,u)$ with $\Delta\ge N^{1/2}$ (outside $O(N^{-1/2})$ bad tuples by \eqref{eq:smallval}, again using total degree $\ge 1$ in $(v,h,u)$ from Theorem~\ref{thm:pet}\textup{(b)--(d)}), \eqref{eq:Wcov} is $\le C_{F,t}N^{-\delta/2}\le\frac{1}{2}$ for large $N$, so Lemma~\ref{lem:edgecover} bounds the box integral by $C'_{F,t}N^{-\delta\cdot 2^{L_s-2}|S^*_s|}$, and taking the $2^{M_s+L_s}$-th root in \eqref{eq:petUk} yields $\E_Y[\|\tilde g_y^{(A)}\|_{U^{s+1}([1,N])}^{2^{s+1}}]\le C''_{F,t}N^{-\delta'_s}$ with $\delta'_s>0$. By Remark~\ref{rem:lacunary} and \eqref{eq:gmono}, $\|\tilde g_y^{(A)}\|_{U^q([1,N])}\to 0$ a.e.\ for every $q\ge 1$.
+
+To verify simultaneous nilsequence vanishing \eqref{eq:hkcond} for $a\otimes b$ under polynomial decay $\delta>0$, fix $q\ge 1$ and formal shifts $z=(z_1,\dots,z_q)$, pick any polynomially $l$-transverse homomorphism $\phi:\Z^r\to\Z$ for $\PP$ (avoiding $\lead(P_l)^\perp\cup\bigcup_{m\ne l}\lead(P_l-P_m)^\perp$), put $\rho(w,m):=w+mv$ ($\rho:=\mathrm{id}_{\Z^r}$ if no cocycle is present) and $\widetilde\phi:=\phi\circ\rho$, and split into two cases:
+\begin{itemize}[leftmargin=2em]
+  \item \emph{Case $\deg(P_l)\ge 2$:} Using the free $\Z^r$-Haar lift \eqref{eq:haarsplit} on $\widetilde Y=Y\times U(d_0)^{\Z^r}$ (or directly on $Y$ if no cocycle is present), expand $\prod_{\eta\in\{0,1\}^q}\conj^{|\eta|}g_y^{(A)}(n+\eta\cdot z)$ into $d_0^{2^q}$ untwisted products with polynomial family $\widetilde\PP^{(z)}$ and target $\mathcal{A}_l=\{(l,\eta):\eta\in\{0,1\}^q\}$ carrying $\conj^{|\eta|}(a\otimes b)$. As in Theorem~\ref{thm:pet}\textup{(b),(d)}, $\widetilde\phi$ satisfies \textup{(P1)}--\textup{(P3)} on $\widetilde\PP^{(z)}$; moreover, because $\deg(P_l)\ge 2$, every distinct pair $\eta,\eta'\in\{0,1\}^q$ satisfies $\deg_n(\widetilde P_l(n+\eta\cdot z)-\widetilde P_l(n+\eta'\cdot z))=\deg(P_l)-1\ge 1$. Hence Proposition~\ref{prop:sympet} (with $y^{(1)}=\emptyset$) produces $M^{(q)},L^{(q)},S^{*(q)}$ and polynomials $\widetilde R_a(z,h),\widetilde c_\eta(z,h)$ whose $\rho$-projections $R_a:=\rho\circ\widetilde R_a$ and $c_\eta:=\rho\circ\widetilde c_\eta$ in $\Z^r[z,h]$ satisfy $\phi\circ R_a=\widetilde\phi\circ\widetilde R_a\not\equiv 0$ and $\deg_h(\phi\circ(c_\eta-c_{\eta'}))=\deg_h(\widetilde\phi\circ(\widetilde c_\eta-\widetilde c_{\eta'}))\ge 1$ for all distinct $\eta,\eta'\in S^{*(q)}$. Thus each $R_a(z,h)$ has a coordinate containing a nonzero $h^\alpha$-coefficient in $\Z[z]$ (for some $\alpha\in\Z_{\ge 0}^{M^{(q)}}$), and each difference $c_\eta(z,h)-c_{\eta'}(z,h)$ ($\eta\ne\eta'$) has a coordinate containing a nonzero \emph{positive-$h$-degree} $h^\alpha$-coefficient in $\Z[z]$ (with $|\alpha|\ge 1$). Letting $\mathcal{Z}_q\subset\Z^q$ be the zero set of the product $P_{\mathrm{bad}}(z)\in\Z[z]\setminus\{0\}$ of one such nonzero $h$-coefficient for each $R_a$ and one such nonzero $|\alpha|\ge 1$ coefficient for each $c_\eta-c_{\eta'}$, for every fixed $z\in\N^q\setminus\mathcal{Z}_q$ every specialized $R_a(z,\cdot)\in\Z^r[h]$ is nonzero and every specialized $c_\eta(z,\cdot)-c_{\eta'}(z,\cdot)\in\Z^r[h]$ has degree $\ge 1$ in $h$; consequently, every vertex difference
+  \[
+    V(\epsilon,\eta;z,h,u) - V(\epsilon',\eta';z,h,u) \in \Z^r[h,u]
+  \]
+  has total degree $\ge 1$ in $(h,u)$ (degree $1$ in $u_{a_0}$ when $\epsilon\ne\epsilon'$, and degree $\ge 1$ in $h$ when $\epsilon=\epsilon'$ and $\eta\ne\eta'$). Hence \eqref{eq:smallval} (with $B=N^{1/2}$), \eqref{eq:prodfact}, and Lemma~\ref{lem:edgecover} yield polynomial $L^2(\widetilde Y)$-decay $O_{q,z}(N^{-c_q})$. By Remark~\ref{rem:lacunary} and Fubini/dominated convergence over $\omega\in U(d_0)^{\Z^r}$, the $q$-fold correlation vanishes a.e.\ on $Y$ for every $z\in\N^q\setminus\mathcal{Z}_q$. Intersecting over countable $q\ge 1$ and $z\in\N^q\setminus\mathcal{Z}_q$, the bad tuples in $\{0,\dots,H-1\}^q\subset(-H,H)^q$ number at most $(q+2^{q-1}\deg(P_{\mathrm{bad}}))H^{q-1}$ by \eqref{eq:sz} (with $\mathcal{Z}_q=\emptyset$ if $\deg(P_{\mathrm{bad}})=0$), contributing $O_q(1/H)\to 0$ and verifying \eqref{eq:hkcond}.
+  \item \emph{Case $\deg(P_l)=1$:} Write $P_l(n)=v_l n+v_0$ ($v_l\in\Z^r\setminus\{0\}$). Then $P_l(n+\eta\cdot z)=P_l(n)+(\eta\cdot z)v_l$, so for each $z\in\N^q$ all $2^q$ copies of $a\otimes b$ merge at the single trajectory $P_l(n)$ into $A_z\otimes B_z$, where $A_z:=\Delta_{Q^{v_l}}^{z_1}\cdots\Delta_{Q^{v_l}}^{z_q} a$ and $B_z:=\Delta_{T^{v_l}}^{z_1}\cdots\Delta_{T^{v_l}}^{z_q} b$. Decompose $B_z=\mu_z+\widetilde B_z$ with $\mu_z:=\E_{\mu_{\mathrm{dec}}}[B_z]$. Expanding $B_z=2^{-2^q}\prod_{\eta\in\{0,1\}^q}(e^{\mathrm{i}(-1)^{|\eta|}W(T^{(\eta\cdot z)v_l}x)}-c_W)$ expresses $\widetilde B_z$ as a linear combination of $2^{2^q}-1$ normalized centered Gaussian exponentials of the form \eqref{eq:gexp} (of support radius $\le R_F+\|z\|_1\|v_l\|_\infty$). For each summand, apply Proposition~\ref{prop:sympet} (with $y^{(1)}=\emptyset$ and $\widetilde\phi=\phi\circ\rho$) on $\widetilde Y$ to the family with single target $\mathcal{A}_l=\{(l,0)\}$ (at $\widetilde P_l(n)$) and non-targets $\{(m,\eta):m\ne l,\ \eta\in\{0,1\}^q\}$ (at $\widetilde P_m(n+\eta\cdot z)$, every difference $\widetilde P_l-\widetilde P_m(\cdot+\eta\cdot z)$ being nonconstant in $n$ and preserving degree under $\widetilde\phi$ for all $z\in\N^q$). Since $|\mathcal{A}_l|=1$, the $\rho$-projected directions $\rho\circ\widetilde R_a$ are nonzero and $\deg_h(\rho\circ(\widetilde c_\eta-\widetilde c_{\eta'}))\ge 1$ for distinct $\eta,\eta'$, so every vertex difference has total degree $\ge 1$ in $(h,u)$; by \eqref{eq:smallval} and Lemma~\ref{lem:edgecover}, each $\widetilde B_z$-summand decays like $O_{q,z}(N^{-c_q})$ in $L^2(\widetilde Y)$, hence vanishes a.e.\ on $Y$ (after Fubini over $\omega$) on a conull set $Y_{q,z}\subseteq Y$. The constant-mean $\mu_z$-term re-sums over $\mathbf{c}$ independently of $\omega$ and has modulus at most $|\mu_z|$ pointwise. On $Y_{a,b}:=\bigcap_{q\ge 1}\bigcap_{z\in\N^q} Y_{q,z}$, since the $2^q$ vertices $(\eta\cdot z)v_l$ have nonzero linear differences $((\eta-\eta')\cdot z)v_l$ of degree $1$ in $z$, applying \eqref{eq:smallval} ($B=H^{1/2}$) and Lemma~\ref{lem:edgecover} ($|\mathcal{V}|=2^q$) to $|\mu_z|$ over $z\in\{1,\dots,H-1\}^q$ yields $H^{-q}\sum_{z\in\{0,\dots,H-1\}^q}|\mu_z|\le q/H+O_q(H^{-1/2}+H^{-\delta\cdot 2^{q-2}})\to 0$, verifying \eqref{eq:hkcond}.
+\end{itemize}
+In both cases, Lemma~\ref{lem:tools}\textup{(c)} yields simultaneous nilsequence vanishing for $a\otimes b$.
+
+\emph{Density transfer in both \textup{(i)} and \textup{(ii)}:} For any finite $F\subset\Z^r$ with Gaussian marginal $\rho_F$ on $\R^F$, any $\varphi\in C_c(\R^F)$, and any $\varepsilon>0$, choose $R>0$ so $\supp(\varphi)\subset(-R,R)^F$ and $4\|\varphi\|_\infty^2\rho_F(\R^F\setminus[-2R,2R]^F)<\varepsilon/2$. Extending $\varphi$ $4R$-periodically to $\R^F$ gives a continuous function on $(\R/4R\Z)^F$ whose multidimensional Fej\'er means $P_M$ satisfy $\|P_M\|_\infty\le\|\varphi\|_\infty$ globally and $\sup_{[-2R,2R]^F}|P_M-\varphi|^2<\varepsilon/2$, whence $\|P_M-\varphi\|_{L^2(\rho_F)}^2<\varepsilon$. Since $C_c(\R^F)$ is dense in $L^2(\R^F,\rho_F)$, real trigonometric polynomials are dense in $L^2(\R^F,\rho_F)$; varying $F\subset\Z^r$ shows that centered exponentials \eqref{eq:gexp} span a dense subspace of $L^2_0(X_{\mathrm{dec}})$, and hence $\Span\{a\otimes b\}$ is dense in $L^2(Y_0)\ominus L^2(Z)$. Given any $\tilde f_l\in L^\infty(Y_0)$ ($|\tilde f_l|\le 1$) with $\E[\tilde f_l\mid Z]=0$, pick $p_j\in\Span\{a\otimes b\}$ with $\|\tilde f_l-p_j\|_{L^2(Y_0)}\le 2^{-j}$ and transfer via Lemma~\ref{lem:tools}\textup{(d)} \eqref{eq:mstmax} and asymmetric \eqref{eq:gl1asym} (requiring no uniform $L^\infty$-bound on $p_j$), completing part~\textup{(b)}.
+
+\emph{Part~\textup{(c)}.} Because $|\widehat{\sigma_{\mathrm{dec}}}(w)|\to 0$ as $\|w\|_\infty\to\infty$, Wiener's lemma implies $\sigma_{\mathrm{dec}}$ has no atoms, so $\sigma_{\mathrm{at}}\perp\sigma_{\mathrm{dec}}$ and the orthogonal splitting of the first Wiener chaos yields a measure-theoretic direct product $(X_\sigma,\mu_\sigma)\cong(X_{\sigma_{\mathrm{at}}}\times X_{\sigma_{\mathrm{dec}}},\mu_{\sigma_{\mathrm{at}}}\times\mu_{\sigma_{\mathrm{dec}}})$. Telescoping each slot via part~\textup{(b)(ii)} reduces $\prod_{m=1}^k f_m(T^{P_m(n)}x)$ simultaneously for all nilsequences to $g_m:=\E[f_m\mid X_{\sigma_{\mathrm{at}}}]$.
+
+On $X_{\sigma_{\mathrm{at}}}$, spectral decomposition over the countable atom set $A(\sigma_{\mathrm{at}})$ into independent circularly symmetric complex Gaussians $Z_\theta=R_\theta e^{\mathrm{i}\Theta_\theta}$ ($\theta\notin\{0,\frac{1}{2}\}^r$) and real Gaussians $X_\theta$ ($\theta\in\{0,\frac{1}{2}\}^r$) shows that the span $V$ of products $\psi\chi$ ($\psi\in L^\infty(\I_{\Z^r}(X_{\sigma_{\mathrm{at}}}))$, $\chi$ a $1$-bounded joint eigenfunction) is dense in $L^2(X_{\sigma_{\mathrm{at}}})$. For any joint eigenfunctions $\chi_m$ with $\chi_m(T^v z)=e(\theta_m\cdot v)\chi_m(z)$, the product $\prod_{m=1}^k \chi_m(T^{P_m(n)}z)=e(Q(n))\prod_{m=1}^k\chi_m(z)$ has real polynomial phase $Q(n)=\sum_{d=0}^D\beta_d n^d$. For any basic nilsequence $w_n=F(\tau^n x_0)$ on $N/\Gamma$, writing the unit circle $S^1\subset\C^\times$ multiplicatively, the sequence $g(n):=(\tau^n,\prod_{d=0}^D e(\beta_d)^{n^d})$ is a polynomial sequence in $N\times S^1$, so $N^{-1}\sum_{n=1}^N w_n e(Q(n))$ converges by Leibman~\cite[Theorem~A]{Leibman} (extending to all nilsequences by uniform approximation). Hence simultaneous-nilsequence convergence holds on $V$. For general $1$-bounded $g_1,\dots,g_k\in L^\infty(X_{\sigma_{\mathrm{at}}})$, choose $g_1^{(j)},\dots,g_k^{(j)}\in V$ recursively in $m=1,\dots,k$ for each $j\ge 1$: setting $K_{m,j}:=\prod_{t<m}(\|g_t^{(j)}\|_\infty+1)$ before choosing $g_m^{(j)}$, pick $g_m^{(j)}\in V$ with $\|g_m-g_m^{(j)}\|_{L^2}\le 2^{-j}K_{m,j}^{-1}$. Telescoping $\prod_m g_m-\prod_m g_m^{(j)}=\sum_{m=1}^k (\prod_{t<m}g_t^{(j)})(g_m-g_m^{(j)})(\prod_{t>m}g_t)$ and applying Lemma~\ref{lem:tools}\textup{(d)} \eqref{eq:mstmax} give
+\[
+  \sum_{j=1}^{\infty}\sum_{m=1}^{k} K_{m,j}\left\|\sup_{N\ge 1}\frac{1}{N}\sum_{n=1}^{N}|g_m-g_m^{(j)}|(T^{P_m(n)}z)\right\|_{L^2}
+  \le \sum_{j=1}^{\infty}\sum_{m=1}^{k} C_{P_m,r} 2^{-j} < \infty.
+\]
+Hence on a single conull set $Z_0\subseteq X_{\sigma_{\mathrm{at}}}$, the error $\sup_{N\ge 1,\,|w|\le 1}\bigl|\frac{1}{N}\sum_{n=1}^N w_n\bigl(\prod_m g_m(T^{P_m(n)}z)-\prod_m g_m^{(j)}(T^{P_m(n)}z)\bigr)\bigr|$ tends to $0$ as $j\to\infty$, giving simultaneous-nilsequence convergence on $Z_0$.
+
+\emph{Self-contained randomized Salem--Cantor measure.} Set $L_j:=4^{-j}$ ($j\ge 0$) and build a random nested tree given by an indexed family $\mathcal{I}_j$ of $2^j$ intervals indexed by $\{1,2\}^j$ (each of length $L_j$) in $[0,1]$: start with $\mathcal{I}_0=\{[0,1]\}$, and given $\mathcal{I}_{j-1}$, for each $I=[a_I,a_I+L_{j-1}]\in\mathcal{I}_{j-1}$ independently draw two left endpoints $a_{I,1},a_{I,2}$ uniformly on $[a_I,a_I+L_{j-1}-L_j]$ and set $I^{(s)}:=[a_{I,s},a_{I,s}+L_j]\subset I$ ($s=1,2$), forming $\mathcal{I}_j$. Denote the midpoint of $J\in\mathcal{I}_j$ by $c_J$, let $\rho_j:=2^{-j}\sum_{J\in\mathcal{I}_j}\delta_{c_J}$ on $\T=\R/\Z$, and put $S_j(n):=\widehat{\rho_j}(n)=2^{-j}\sum_{J\in\mathcal{I}_j}e(n c_J)$. Since $c_{I^{(s)}}$ is uniform on $[c_I-\frac{1}{2}(L_{j-1}-L_j),c_I+\frac{1}{2}(L_{j-1}-L_j)]$ with $L_{j-1}-L_j=3\cdot 4^{-j}$,
+\begin{align*}
+  \E\bigl[e(n c_{I^{(s)}})\mid\mathcal{I}_{j-1}\bigr] &= c_j(n)\,e(n c_I), \\
+  c_j(n) &:= \frac{\sin(3\pi n\cdot 4^{-j})}{3\pi n\cdot 4^{-j}}\in[-1,1],
+  \qquad |c_j(n)| \le \frac{4^j}{3\pi|n|}\quad (n\ne 0).
+\end{align*}
+Hence $S_j(n)-c_j(n)S_{j-1}(n)=2^{-j}\sum_{I\in\mathcal{I}_{j-1}}\sum_{s=1}^2 W_{I,s}$, where conditional on $\mathcal{I}_{j-1}$ the $2^j$ variables $W_{I,s}:=e(n c_{I^{(s)}})-c_j(n)e(n c_I)$ are independent, zero-mean, with $|\operatorname{Re}W_{I,s}|,|\operatorname{Im}W_{I,s}|\le 2$. For any zero-mean real $X\in[-2,2]$ and $\lambda\in\R$, convexity of $e^{\lambda x}$ on $[-2,2]$ gives $e^{\lambda X}\le\frac{2-X}{4}e^{-2\lambda}+\frac{2+X}{4}e^{2\lambda}$, so $\E[e^{\lambda X}]\le\cosh(2\lambda)\le e^{2\lambda^2}$; Chernoff's bound on $\operatorname{Re}$ and $\operatorname{Im}$ separately (at threshold $t/\sqrt{2}$, optimizing $\lambda$) yields
+\[
+  \Prob\bigl(|S_j(n)-c_j(n)S_{j-1}(n)|>t\bigr) \le 4\exp\!\left(-\frac{2^j t^2}{16}\right) \qquad (t>0).
+\]
+For every $|n|\ge 16$, set $j_0:=\lfloor\frac{3}{4}\log_4|n|\rfloor\ge 1$ and $j_1:=\lceil\frac{5}{4}\log_4|n|\rceil$; then $4^{j_0}\le |n|^{3/4}<4^{j_0+1}$ gives $|c_{j_0}(n)|\le\frac{1}{3\pi}|n|^{-1/4}$ and $2^{j_0}>\frac{1}{2}|n|^{3/8}$, while $L_{j_1}\le |n|^{-5/4}$ and $j_1-j_0\le\log_2|n|+2$. Taking $t=|n|^{-1/8}$ gives $\frac{2^j t^2}{16}\ge\frac{|n|^{1/8}}{32}$ for all $j\in[j_0,j_1]$, so $\sum_{|n|\ge 16}\sum_{j=j_0}^{j_1}4\exp(-|n|^{1/8}/32)<\infty$. By Borel--Cantelli, there exists a deterministic realization such that for all sufficiently large $|n|$ and all $j\in[j_0,j_1]$, $|S_j(n)-c_j(n)S_{j-1}(n)|\le |n|^{-1/8}$. Since $|c_j(n)|\le 1$, iterating $|S_j(n)|\le |S_{j-1}(n)|+|n|^{-1/8}$ from $j_0$ (where $|S_{j_0}(n)|\le |c_{j_0}(n)|+|n|^{-1/8}\le 2|n|^{-1/8}$) to $j_1$ gives $|S_{j_1}(n)|\le (\log_2|n|+4)|n|^{-1/8}$. Because each $J\in\mathcal{I}_j$ lies in its parent $I\in\mathcal{I}_{j-1}$ of length $L_{j-1}$, $|c_J-c_I|\le\frac{1}{2}L_{j-1}$; thus $(\rho_j)$ converges weakly-$*$ to a Borel probability measure $\mu$ on $\T$ supported on the compact set $K:=\bigcap_{j\ge 1}\bigcup_{J\in\mathcal{I}_j} J$ of Lebesgue measure $\le\lim_{j\to\infty}2^j\cdot 4^{-j}=0$ (so $\mu\perp m_\T$), and $|\widehat{\mu}(n)-S_{j_1}(n)|\le\sum_{j>j_1}\pi|n|L_{j-1}=\frac{4\pi}{3}|n|L_{j_1}\le\frac{4\pi}{3}|n|^{-1/4}$. Setting $\nu(E):=\frac{1}{2}(\mu(E)+\mu(-E))$ produces a symmetric probability measure $\nu\perp m_\T$ satisfying $|\hat\nu(n)|\le C(1+|n|)^{-1/9}$ for all $n\in\Z$.
+
+\emph{Zero $\Z^r$-entropy and full $r=1$ half-space tails.} Take $\sigma_{\mathrm{dec}}=\nu^{\otimes r}\perp m_{\T^r}$; since $|\hat\nu(w_c)|\le 1$ for every $c$ and $\max_c|w_c|=\|w\|_\infty$, we have $|\widehat{\nu^{\otimes r}}(w)|=\prod_{c=1}^r|\hat\nu(w_c)|\le C(1+\|w\|_\infty)^{-1/9}$. Let $\Sigma_L:=(\hat\nu(j-k))_{0\le j,k<L}$ be the $L\times L$ Toeplitz covariance of $(X_0,\dots,X_{L-1})$ under $\nu$. Given $M\ge 1$ and $\eta=M^{-2}$, since $\nu\perp m_\T$, pick compact $K_0\subset\T$ and open $U\supset K_0$ with $\nu(K_0)>1-\eta$ and $m_\T(U)<\eta$, and a smooth $u\in C^\infty(\T)$ with $-M\le u\le 0$, $u=-M$ on $K_0$, and $u=0$ outside $U$, so $\bar u:=\int u\,dm_\T\in[-M\eta,0]$. Writing $u(\theta)=\bar u+\sum_{j\ge 1}(\hat u(j)e(j\theta)+\overline{\hat u(j)}e(-j\theta))$ (with $\hat u(j):=\int u(\theta)e(-j\theta)\,dm_\T(\theta)$), the function $h(\theta):=\bar u+2\sum_{j\ge 1}\overline{\hat u(j)}e(-j\theta)$ satisfies $\operatorname{Re}(h-\bar u)=u-\bar u$, and $g:=\exp(h-\bar u)=1+\sum_{j\ge 1}c_j e(-j\theta)$ has absolutely summable Fourier series with $|g|^2=e^{2(u-\bar u)}\le e^{2M\eta}$ on $\T$ and $\le e^{-2M+2M\eta}$ on $K_0$. For any $\varepsilon\in(0,1]$,
+\[
+  \int_\T |g|^2\,d(\nu+\varepsilon m_\T) \le e^{2M\eta}(e^{-2M}+\eta+\varepsilon)\xrightarrow[M\to\infty]{}\varepsilon.
+\]
+Hence the Gram--Schmidt prediction errors $d_k(\varepsilon):=\inf_b\int_\T |1-\sum_{j=1}^k b_j e(-j\theta)|^2\,d(\nu+\varepsilon m_\T)$ decrease to $\varepsilon$ as $k\to\infty$, giving $\frac{1}{L}\log\det(I_L+\varepsilon^{-1}\Sigma_L)=\frac{1}{L}\sum_{k=0}^{L-1}\log(d_k(\varepsilon)/\varepsilon)\to 0$ as $L\to\infty$. For $\Sigma_L^{\otimes r}$ (with eigenvalues $\lambda_{i_1}\cdots\lambda_{i_r}$, where $0\le\lambda_1,\dots,\lambda_L$ are the eigenvalues of $\Sigma_L$), splitting at $\max_c\lambda_{i_c}\le\delta$ versus $>\delta$ ($\delta\in(0,1]$) and using $1+\varepsilon^{-1}\prod\lambda_{i_c}\le\varepsilon^{-1}\prod(1+\lambda_{i_c})$ and $\#\{i:\lambda_i>\delta\}\le\frac{\log\det(I_L+\Sigma_L)}{\log(1+\delta)}$ yield
+\[
+  \frac{1}{L^r}\log\det(I_{L^r}+\varepsilon^{-1}\Sigma_L^{\otimes r})
+  \le \log(1+\varepsilon^{-1}\delta^r) + \frac{r\log(\varepsilon^{-1})}{L\log(1+\delta)}\log\det(I_L+\Sigma_L)
+    + \frac{r}{L}\log\det(I_L+\Sigma_L),
+\]
+which tends to $0$ upon sending $L\to\infty$ and then $\delta\downarrow 0$. For any finite coordinate-grid partition $\QQ$ of $X_{\sigma_{\mathrm{dec}}}$ into intervals of $X_0\sim\mathcal{N}(0,1)$ (whose endpoints have measure $0$, and which generate $\B(X_{\sigma_{\mathrm{dec}}})$ under $\Z^r$-shifts, so $h_{\Z^r}(\QQ)=0$ for all such $\QQ$ implies $h_{\Z^r}(X_{\sigma_{\mathrm{dec}}})=0$), smoothing $U=(X_v)_{v\in[0,L-1]^r}$ to $V=U+\sqrt{\varepsilon}Z$ ($Z\sim\mathcal{N}(0,I_{L^r})$ independent, with $\tilde\QQ$ the corresponding partition of $V_0=X_0+\sqrt{\varepsilon}Z_0$) gives by data processing and subadditivity
+\[
+  H(\QQ_{[0,L-1]^r}) \le I(U;V) + H(\QQ_{[0,L-1]^r}\mid\tilde\QQ_{[0,L-1]^r})
+  \le \frac{1}{2}\log\det(I_{L^r}+\varepsilon^{-1}\Sigma_L^{\otimes r}) + L^r H(\QQ\mid\tilde\QQ).
+\]
+Dividing by $L^r$, sending $L\to\infty$, and then $\varepsilon\downarrow 0$ (so $H(\QQ\mid\tilde\QQ)\to 0$) yield $h_{\Z^r}(\QQ)=0$, hence $h_{\Z^r}(X_{\sigma_{\mathrm{dec}}})=0$. When $r=1$, $h(T)=0$ implies $h(T^v)=0$ for every $v\in\Z\setminus\{0\}$ (since $\bigvee_{j=0}^{N-1}T^{-vj}\QQ\subseteq\bigvee_{m=0}^{vN-1}T^{-m}\QQ$ gives $h(T^v,\QQ)\le v\,h(T,\QQ)=0$ for $v\ge 1$, and $h(T^{-v})=h(T^v)$). For any nonzero $\phi:\Z\to\Z$ with $s:=\operatorname{sgn}(\phi(1))\in\{\pm 1\}$, we have $\{n\in\Z:\phi(n)\le -1\}=\{su:u\le -1\}$, so \eqref{eq:lexent} yields $H(\QQ\mid\bigvee_{\phi(n)\le -1}T^{-n}\QQ)=h(T^s,\QQ)=h(T^{-s},\QQ)=0$; hence $\mathcal{H}_m(\QQ)=\mathcal{H}_{m-1}(\QQ)$ for all $m\in\Z$ (trivially when $|\phi(1)|\nmid m$, and via $h(T^s,\QQ)=0$ when $|\phi(1)|\mid m$) and $\TT_\phi(\QQ)=\QQ^{\Z}$.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:sharp}]
+\emph{Part~\textup{(a)}.} Under the left shift $Q$, $T_2^{-1}\F_m=\F_{m+1}=\F_{m+\phi(T_2)}$ and $T_1^{-1}\F_m=\F_m$, so $(\F_m)$ is a full $\Z^2$-covariant $\phi$-filtration with $\F_{-\infty}=\B(X_1)$ by Kolmogorov's $0$--$1$ law, and $T_1T_2=S\times Q$ is a $4$-state Bernoulli shift with trivial $\Pi(T_1T_2)$. Yet $\phi\circ(P_3-P_2)(n)=\phi(p(n),0)\equiv 0$, $\E[f_3\mid\F_{-\infty}]=\E[f_3\mid\Pi(T_1T_2)]=0$, and $f_1(T^{P_1(n)}x)f_2(T^{P_2(n)}x)f_3(T^{P_3(n)}x)=(x_1)_{p(n)}^2(x_2)_{p(n)}^2\equiv 1$.
+
+\emph{Part~\textup{(b)}.} Applying one van der Corput PET step with shift $h$ and subtracting $P_2(n)=(n^2,0)$ transforms $(P_1,P_2)$ into linear polynomials $Q_1(n)=(2hn+h^2,0)$ (carrying $f_2$), $Q_2(n)=(0,n)$ (carrying $f_1$), and $Q_3(n)=(2hn+h^2,n+h)$ (carrying $f_1$). Applying Lemma~\ref{lem:polycount}\textup{(b)} to slot $Q_3$ yields direction $R(h)=(2h,1)-(0,1)=(2h,0)$ with $\phi(R(h))\equiv 0$. For the $\phi$-martingale difference $f_1(x)=(x_1)_0(x_2)_0\in L^\infty(\F_0)\ominus L^\infty(\F_{-1})$, we have $(\Delta_{T^{R(h)}}^u f_1)(x)=(x_1)_0(x_1)_{2hu}(x_2)_0^2=(x_1)_0(x_1)_{2hu}$, which lies in $L^\infty(\F_{-\infty})$ and annihilates the $\phi$-martingale cancellation completely.
+\end{proof}
+
+\section*{Acknowledgments}
+This work was done overwhelmingly by AI models, under author's supervision and steer, variously using Anthropic's Claude, OpenAI's ChatGPT and Google's Gemini. The author assumes full responsibility for the correctness of this manuscript.
+
+\begin{thebibliography}{9}
+
+\bibitem{AM}
+M.~F.~Atiyah and I.~G.~Macdonald,
+\emph{Introduction to Commutative Algebra},
+Addison--Wesley, Reading, MA, 1969.
+
+\bibitem{Austin}
+T.~Austin,
+On the norm convergence of non-conventional ergodic averages,
+\emph{Ergodic Theory Dynam.\ Systems} \textbf{30} (2010), no.~2, 321--338.
+
+\bibitem{Bourgain}
+J.~Bourgain,
+Pointwise ergodic theorems for arithmetic sets,
+\emph{Publ.\ Math.\ Inst.\ Hautes \'Etudes Sci.} \textbf{69} (1989), 5--45.
+
+\bibitem{DS}
+S.~Donoso and W.~Sun,
+Pointwise convergence of some multiple ergodic averages,
+\emph{Adv.\ Math.} \textbf{330} (2018), 946--996.
+
+\bibitem{HK}
+B.~Host and B.~Kra,
+Uniformity seminorms on $\ell^\infty$ and applications,
+\emph{J.\ Anal.\ Math.} \textbf{108} (2009), 219--276.
+
+\bibitem{Host}
+B.~Host,
+Ergodic seminorms for commuting transformations and applications,
+\emph{Studia Math.} \textbf{195} (2009), no.~1, 31--49.
+
+\bibitem{Leibman}
+A.~Leibman,
+Pointwise convergence of ergodic averages for polynomial sequences of translations on a nilmanifold,
+\emph{Ergodic Theory Dynam.\ Systems} \textbf{25} (2005), no.~1, 201--213.
+
+\bibitem{MST}
+M.~Mirek, E.~M.~Stein, and B.~Trojan,
+$\ell^p(\mathbb{Z}^d)$-estimates for discrete operators of Radon type: Maximal functions and vector-valued estimates,
+\emph{J.\ Funct.\ Anal.} \textbf{277} (2019), no.~8, 2471--2521.
+
+\bibitem{Tao}
+T.~Tao,
+Norm convergence of multiple ergodic averages for commuting transformations,
+\emph{Ergodic Theory Dynam.\ Systems} \textbf{28} (2008), no.~2, 657--688.
+
+\end{thebibliography}
+
+\end{document}
