@@ -1,0 +1,39 @@
+paper_label	lean_decl	module	external_inputs	notes
+Theorem 1(a),(c)	PolyGowersPET.Paper.theorem_1_a_and_c	PolyGowersPET/PETTheorem.lean	none	Universal interval PET-box bound (4) and degree-preserving PET invariance (6)
+Theorem 1(b),(c)	PolyGowersPET.Paper.theorem_1_b_and_c	PolyGowersPET/PETTheorem.lean	none	Finite-interval Gowers U^{s+1} moment bound (5) and degree-preserving PET invariance (6)
+Theorem 1(d)	PolyGowersPET.Paper.theorem_1_d	PolyGowersPET/PETTheorem.lean	none	Free Z^r-Haar lift on X x U(d_0)^{Z^r} for admissible unitary cocycles
+Theorem 2(a)	PolyGowersPET.Paper.theorem_2_a	PolyGowersPET/HalfSpace.lean	none	Quantitative O(N^{-gamma}) and O(N^{-gamma_s}) decay for phi-martingale differences
+Theorem 2(b)	PolyGowersPET.Paper.theorem_2_b	PolyGowersPET/HalfSpace.lean	HostKraCriterionInput, MSTMaximalInput	Pointwise Gowers U^q and simultaneous nilsequence reduction to F_{-infty}
+Theorem 2(c)	PolyGowersPET.Paper.theorem_2_c	PolyGowersPET/HalfSpace.lean	HostKraCriterionInput, MSTMaximalInput	Joint polynomial half-space tail factor Pi_{half,l,P}(X) for separable L^2
+Corollary 3 (Pinsker)	PolyGowersPET.Paper.corollary_3_pinsker	PolyGowersPET/EntropyPinsker.lean	HostKraCriterionInput, MSTMaximalInput	Unconditional G-Pinsker reduction for infinite-order leading shifts
+Corollary 3 (K-system)	PolyGowersPET.Paper.corollary_3_cpe	PolyGowersPET/EntropyPinsker.lean	HostKraCriterionInput, LeibmanPolyInput, MSTMaximalInput	Completely positive G-entropy simultaneous-nilsequence convergence
+Theorem 4(a) (ext)	PolyGowersPET.Paper.theorem_4_a_ext	PolyGowersPET/ZeroEntropy.lean	HostKraCriterionInput, LeibmanPolyInput, MSTMaximalInput	Degree-dominant polynomial reduction on natural extensions of exact endomorphisms
+Theorem 4(a) (loop5)	PolyGowersPET.Paper.theorem_4_a_loop5	PolyGowersPET/ZeroEntropy.lean	none	Exact bipermutive CA on order-5 non-associative loop non-isotopic to Z/5Z
+Theorem 4(b) (Krull)	PolyGowersPET.Paper.theorem_4_b_krull	PolyGowersPET/ZeroEntropy.lean	none	Self-contained Krull intersection identity (25) in Noetherian domain
+Theorem 4(b) (alg)	PolyGowersPET.Paper.theorem_4_b_alg	PolyGowersPET/ZeroEntropy.lean	HostKraCriterionInput, MSTMaximalInput	Principal algebraic Z^d-actions X_f with exposed unit vertex and nonzero non-unit face
+Theorem 4(b) (Ledrappier)	PolyGowersPET.Paper.theorem_4_b_ledrappier	PolyGowersPET/ZeroEntropy.lean	HostKraCriterionInput, LeibmanPolyInput, MSTMaximalInput	Polynomial Ledrappier squares and mixed triples (i)-(ii) on X_Led and extensions
+Theorem 5(a) (unweighted)	PolyGowersPET.Paper.theorem_5_a_unweighted	PolyGowersPET/EdgeCover.lean	MSTMaximalInput	Quantitative multiple-mixing criterion (8), unweighted a.e. vanishing
+Theorem 5(a) (Gowers)	PolyGowersPET.Paper.theorem_5_a_gowers	PolyGowersPET/EdgeCover.lean	MSTMaximalInput	Quantitative multiple-mixing criterion (8), U^q and polynomial-phase vanishing
+Theorem 5(b)(i)	PolyGowersPET.Paper.theorem_5_b_i	PolyGowersPET/GaussianActions5b.lean	MSTMaximalInput	Gaussian Z^r-actions with logarithmic spectral decay alpha > 2^M/|S^*|
+Theorem 5(b)(ii)	PolyGowersPET.Paper.theorem_5_b_ii	PolyGowersPET/GaussianActions5b.lean	HostKraCriterionInput, MSTMaximalInput	Gaussian Z^r-actions with arbitrary polynomial spectral decay delta > 0
+Theorem 5(c) (mixed)	PolyGowersPET.Paper.theorem_5_c_mixed	PolyGowersPET/GaussianActions.lean	HostKraCriterionInput, LeibmanPolyInput, MSTMaximalInput	Mixed atomic-plus-decaying Gaussian Z^r-action reduction to X_{sigma_at}
+Theorem 5(c) (Salem measure)	PolyGowersPET.Paper.theorem_5_c_salem_measure	PolyGowersPET/SalemCantor.lean	none	Randomized Salem-Cantor singular symmetric measure with |hat(nu)(n)| <= C(1+|n|)^{-1/9}
+Theorem 5(c) (zero entropy)	PolyGowersPET.Paper.theorem_5_c_salem_entropy	PolyGowersPET/SalemCantor.lean	HostKraCriterionInput, LeibmanPolyInput, MSTMaximalInput	Kolmogorov existence, product singularity, zero Z^r-entropy, full r=1 half-space tails, and simultaneous-nilsequence convergence for X_{nu^{otimes r}}
+Theorem 6(a)	PolyGowersPET.Paper.theorem_6_a	PolyGowersPET/Sharpness.lean	none	Sharpness of polynomial l-transversality (Bernoulli counterexample)
+Theorem 6(b)	PolyGowersPET.Paper.theorem_6_b	PolyGowersPET/Sharpness.lean	none	Sharpness of PET degree-preservation when deg(phi o P_l) < deg(P_l)
+Lemma 7(a)(i)	PolyGowersPET.Paper.lemma_7_a_nonneg	PolyGowersPET/GowersTools.lean	none	Finite-interval Gowers seminorms: positivity
+Lemma 7(a)(ii)	PolyGowersPET.Paper.lemma_7_a_gcs	PolyGowersPET/GowersTools.lean	none	Finite-interval Gowers seminorms: Gowers-Cauchy-Schwarz (9)
+Lemma 7(a)(iii)	PolyGowersPET.Paper.lemma_7_a_triangle	PolyGowersPET/GowersTools.lean	none	Finite-interval Gowers seminorms: triangle inequality
+Lemma 7(a)(iv)	PolyGowersPET.Paper.lemma_7_a_monotone	PolyGowersPET/GowersTools.lean	none	Finite-interval Gowers seminorms: monotonicity (10)
+Lemma 7(b)	PolyGowersPET.Paper.lemma_7_b	PolyGowersPET/GowersTools.lean	none	Uniform bound and asymmetric single-slot L^1-stability (11)
+Lemma 7(c)	PolyGowersPET.Paper.lemma_7_c	PolyGowersPET/GowersTools.lean	HostKraCriterionInput	Host-Kra nilsequence criterion (12) (q=1 direct; q>=2 via diagonal extraction)
+Lemma 7(d)	PolyGowersPET.Paper.lemma_7_d	PolyGowersPET/GowersTools.lean	MSTMaximalInput	Multidimensional polynomial L^2 maximal inequality (13) via Calderon transference
+Remark 10	PolyGowersPET.Paper.remark_10	PolyGowersPET/GowersTools.lean	none	Lacunary-to-full-sequence reduction for Gowers U^q norms
+Lemma 8(a)	PolyGowersPET.Paper.lemma_8_a	PolyGowersPET/PolyCount.lean	none	Finite-scale van der Corput inequality (15) with H=N
+Lemma 8(b)	PolyGowersPET.Paper.lemma_8_b	PolyGowersPET/PolyCount.lean	none	Linear finite-scale box-seminorm bound (16) with B_L = 2^{2^L - L - 1}
+Lemma 8(c)(i)	PolyGowersPET.Paper.lemma_8_c_zero	PolyGowersPET/PolyCount.lean	none	Polynomial zero count (17)
+Lemma 8(c)(ii)	PolyGowersPET.Paper.lemma_8_c_small	PolyGowersPET/PolyCount.lean	none	Polynomial small-value count (18)
+Proposition 9	PolyGowersPET.Paper.proposition_9	PolyGowersPET/SymbolicPET.lean	none	Symbolic finite-scale PET peeling (19), degree-preservation (P1)-(P3), nonconstancy
+Lemma 11	PolyGowersPET.Paper.lemma_11	PolyGowersPET/EntropyPinsker.lean	none	Self-contained non-ergodic half-space tail containment T_phi(Q) <= Pi_{Z^r}(X)
+Lemma 12(i)	PolyGowersPET.Paper.lemma_12_identity	PolyGowersPET/EdgeCover.lean	none	Exact Gaussian edge-cover identity (26)
+Lemma 12(ii)	PolyGowersPET.Paper.lemma_12_bound	PolyGowersPET/EdgeCover.lean	none	Gaussian edge-cover delta^{|V|/2} bound (27)

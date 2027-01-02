@@ -1,0 +1,42 @@
+-- Copyright (C) Dave Goel 2026--now. See LICENSE.
+module
+public import PolyGowersPET.Paper.Statements
+
+#print axioms PolyGowersPET.Paper.theorem_1_a_and_c
+#print axioms PolyGowersPET.Paper.theorem_1_b_and_c
+#print axioms PolyGowersPET.Paper.theorem_1_d
+#print axioms PolyGowersPET.Paper.theorem_2_a
+#print axioms PolyGowersPET.Paper.theorem_2_b
+#print axioms PolyGowersPET.Paper.theorem_2_c
+#print axioms PolyGowersPET.Paper.corollary_3_pinsker
+#print axioms PolyGowersPET.Paper.corollary_3_cpe
+#print axioms PolyGowersPET.Paper.theorem_4_a_ext
+#print axioms PolyGowersPET.Paper.theorem_4_a_loop5
+#print axioms PolyGowersPET.Paper.theorem_4_b_krull
+#print axioms PolyGowersPET.Paper.theorem_4_b_alg
+#print axioms PolyGowersPET.Paper.theorem_4_b_ledrappier
+#print axioms PolyGowersPET.Paper.theorem_5_a_unweighted
+#print axioms PolyGowersPET.Paper.theorem_5_a_gowers
+#print axioms PolyGowersPET.Paper.theorem_5_b_i
+#print axioms PolyGowersPET.Paper.theorem_5_b_ii
+#print axioms PolyGowersPET.Paper.theorem_5_c_mixed
+#print axioms PolyGowersPET.Paper.theorem_5_c_salem_measure
+#print axioms PolyGowersPET.Paper.theorem_5_c_salem_entropy
+#print axioms PolyGowersPET.Paper.theorem_6_a
+#print axioms PolyGowersPET.Paper.theorem_6_b
+#print axioms PolyGowersPET.Paper.lemma_7_a_nonneg
+#print axioms PolyGowersPET.Paper.lemma_7_a_gcs
+#print axioms PolyGowersPET.Paper.lemma_7_a_triangle
+#print axioms PolyGowersPET.Paper.lemma_7_a_monotone
+#print axioms PolyGowersPET.Paper.lemma_7_b
+#print axioms PolyGowersPET.Paper.lemma_7_c
+#print axioms PolyGowersPET.Paper.lemma_7_d
+#print axioms PolyGowersPET.Paper.remark_10
+#print axioms PolyGowersPET.Paper.lemma_8_a
+#print axioms PolyGowersPET.Paper.lemma_8_b
+#print axioms PolyGowersPET.Paper.lemma_8_c_zero
+#print axioms PolyGowersPET.Paper.lemma_8_c_small
+#print axioms PolyGowersPET.Paper.proposition_9
+#print axioms PolyGowersPET.Paper.lemma_11
+#print axioms PolyGowersPET.Paper.lemma_12_identity
+#print axioms PolyGowersPET.Paper.lemma_12_bound

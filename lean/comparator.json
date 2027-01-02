@@ -1,0 +1,31 @@
+{
+  "challenge_module": "PolyGowersPETChallenge",
+  "solution_module": "PolyGowersPET.Paper.Statements",
+  "theorem_names": [
+    "PolyGowersPET.Paper.theorem_2_b",
+    "PolyGowersPET.Paper.theorem_2_c",
+    "PolyGowersPET.Paper.corollary_3_pinsker",
+    "PolyGowersPET.Paper.corollary_3_cpe",
+    "PolyGowersPET.Paper.theorem_4_b_krull",
+    "PolyGowersPET.Paper.lemma_7_a_nonneg",
+    "PolyGowersPET.Paper.lemma_7_a_gcs",
+    "PolyGowersPET.Paper.lemma_7_a_triangle",
+    "PolyGowersPET.Paper.lemma_7_a_monotone",
+    "PolyGowersPET.Paper.lemma_7_b",
+    "PolyGowersPET.Paper.lemma_7_c",
+    "PolyGowersPET.Paper.lemma_7_d",
+    "PolyGowersPET.Paper.remark_10",
+    "PolyGowersPET.Paper.lemma_8_a",
+    "PolyGowersPET.Paper.lemma_8_b",
+    "PolyGowersPET.Paper.lemma_8_c_zero",
+    "PolyGowersPET.Paper.lemma_8_c_small",
+    "PolyGowersPET.Paper.lemma_11",
+    "PolyGowersPET.Paper.lemma_12_bound"
+  ],
+  "definition_names": [],
+  "permitted_axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+  ]
+}
